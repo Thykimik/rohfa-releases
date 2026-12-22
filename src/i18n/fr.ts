@@ -12,7 +12,7 @@ Read the rohfa folder and try to create a readme accordingly`
 export const fr = {
   lang: 'fr',
   siteDesc: 'Rohfa : un gestionnaire de projet simplifié (kanban) pour Windows, dont les données sont de simples fichiers Markdown et qui s’appuie sur un agent IA.',
-  nav: { label: 'Principal', home: 'Accueil', features: 'Fonctionnalités', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
+  nav: { label: 'Principal', home: 'Accueil', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
   screenshots: {
     'hero-board': 'Le tableau Rohfa du projet « atelier-lumiere » : les tâches réparties en cinq colonnes, de À faire à Terminé.',
     'step-chat': 'Le chat de Rohfa qui propose une epic pour le projet « atelier-lumiere » et la découpe en tâches.',
@@ -109,8 +109,8 @@ export const fr = {
     title: 'Prérequis',
     items: [
       ['Windows', 'Seul Windows est packagé pour l’instant.'],
-      ['Un agent IA', 'Un agent de code en ligne de commande, disponible dans le PATH, pour le chat et les agents. Rohfa fonctionne aujourd’hui avec Claude Code.'],
-      ['git et gh', 'Git et la CLI GitHub (authentifiée) servent à détecter les PR, valider les tâches et publier les releases.'],
+      ['Un agent de code', 'Un agent de code en ligne de commande, Claude Code ou Codex, disponible dans le PATH, pour le chat et les agents.'],
+      ['git et gh', 'Git et la CLI GitHub servent à détecter les PR, valider les tâches et publier les releases. Rohfa te propose de les installer au premier lancement.'],
     ],
   },
   cta: { title: 'Essaie Rohfa', text: 'Installe-le, ouvre un dossier de projet, et crée ta première tâche.' },

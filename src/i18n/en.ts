@@ -3,7 +3,7 @@ import type { Dict } from './index'
 export const en: Dict = {
   lang: 'en',
   siteDesc: 'Rohfa: a simplified kanban project manager for Windows whose data is plain Markdown files, and which relies on an AI agent.',
-  nav: { label: 'Main', home: 'Home', features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
+  nav: { label: 'Main', home: 'Home', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
   screenshots: {
     'hero-board': 'The Rohfa board of the “atelier-lumiere” project: tasks spread over five columns, from To do to Done.',
     'step-chat': 'The Rohfa chat proposing an epic for the “atelier-lumiere” project and splitting it into tasks.',
@@ -100,8 +100,8 @@ export const en: Dict = {
     title: 'Requirements',
     items: [
       ['Windows', 'Only Windows is packaged for now.'],
-      ['An AI agent', 'A command-line coding agent available on your PATH, for chat and agents. Rohfa works with Claude Code today.'],
-      ['git and gh', 'Git and the (authenticated) GitHub CLI are used to detect PRs, validate tasks and publish releases.'],
+      ['A coding agent', 'A command-line coding agent, Claude Code or Codex, available on your PATH, for chat and agents.'],
+      ['git and gh', 'Git and the GitHub CLI are used to detect PRs, validate tasks and publish releases. Rohfa offers to install them on first launch.'],
     ],
   },
   cta: { title: 'Try Rohfa', text: 'Install it, open a project folder, and create your first task.' },
