@@ -32,7 +32,13 @@ export const en: Dict = {
   },
   files: {
     title: 'Files, not a database',
-    lead: 'A project is a folder on disk. Everything Rohfa manages lives in `.rohfa/`, as Markdown with YAML frontmatter or as JSON. Your AI agent, your editor or any script can read and edit tasks directly, and Git keeps the history.',
+    lead: 'A project is a folder on disk. Everything Rohfa manages lives in `.rohfa/`, as Markdown with YAML frontmatter or as JSON. Your AI agent, your editor or any script can read and edit tasks directly, and, if you commit that folder, Git keeps the history.',
+    docs: 'See the format of every file',
+  },
+  board: {
+    label: 'Illustration: on the left, a board of five columns (To do, In progress, To validate, Validated, Done) where an agent is working on one card; on the right, the Markdown file of that task.',
+    columns: ['To do', 'In progress', 'To validate', 'Validated', 'Done'],
+    running: 'Agent running',
   },
   steps: {
     title: 'The life of a task',

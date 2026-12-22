@@ -41,7 +41,13 @@ export const fr = {
   },
   files: {
     title: 'Des fichiers, pas une base de données',
-    lead: 'Un projet est un dossier sur disque. Tout ce que gère Rohfa vit dans `.rohfa/`, en Markdown avec frontmatter YAML ou en JSON. Ton agent IA, ton éditeur ou n’importe quel script peut donc lire et modifier les tâches directement, et Git garde l’historique.',
+    lead: 'Un projet est un dossier sur disque. Tout ce que gère Rohfa vit dans `.rohfa/`, en Markdown avec frontmatter YAML ou en JSON. Ton agent IA, ton éditeur ou n’importe quel script peut donc lire et modifier les tâches directement, et, si tu commites ce dossier, Git en garde l’historique.',
+    docs: 'Voir le format de chaque fichier',
+  },
+  board: {
+    label: 'Illustration : à gauche, un tableau de cinq colonnes (À faire, En cours, À valider, Validée, Terminé) dont une carte est travaillée par un agent ; à droite, le fichier Markdown de cette tâche.',
+    columns: ['À faire', 'En cours', 'À valider', 'Validée', 'Terminé'],
+    running: 'Agent en cours',
   },
   steps: {
     title: 'Le parcours d’une tâche',
