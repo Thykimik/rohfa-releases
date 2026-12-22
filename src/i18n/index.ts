@@ -16,5 +16,8 @@ export function href(lang: Lang, page: PageKey): string {
   return `${base}${lang === 'en' ? '/en' : ''}/${paths[page]}`
 }
 
+export const monthYearFormat = (lang: Lang, iso: string) =>
+  new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' })
+
 export const dateFormat = (lang: Lang, iso: string) =>
   new Date(iso).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
