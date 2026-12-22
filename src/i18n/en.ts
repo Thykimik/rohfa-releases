@@ -3,7 +3,7 @@ import type { Dict } from './index'
 export const en: Dict = {
   lang: 'en',
   siteDesc: 'Rohfa: a simplified kanban project manager for Windows whose data is plain Markdown files, and which relies on an AI agent.',
-  nav: { features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
+  nav: { label: 'Main', features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
   hero: {
     eyebrow: 'Desktop app for Windows',
     title: 'The project manager your AI agent can read.',

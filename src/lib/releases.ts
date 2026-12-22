@@ -50,6 +50,9 @@ function toFrench(markdown: string, version: string): string {
 
 const render = (markdown: string) => unlinkPrivateRepo(marked.parse(markdown, { async: false }))
 
+/** Where the download buttons point: the latest installer, or the GitHub "latest release" page when release data is missing. */
+export const downloadUrl = (release?: Release) => release?.installerUrl ?? `${RELEASES_URL}/latest`
+
 let cache: Promise<Release[]> | undefined
 
 /** Fetched once at build time; an empty list (offline, rate limit) degrades to plain links to GitHub. */

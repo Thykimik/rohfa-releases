@@ -36,7 +36,8 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
+  @media (min-width: 48rem) { html { scroll-padding-top: 5rem; } }
   body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.65; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-indigo rounded-sm; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

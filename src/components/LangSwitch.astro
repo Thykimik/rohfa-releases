@@ -1,0 +1,25 @@
+---
+/**
+ * Language switch: a link to the current page in the other language, shared by the header and the footer.
+ * `hreflang`, `lang` and `aria-label` tell browsers and screen readers it is another language.
+ */
+import { t, href, type Lang, type PageKey } from '../i18n'
+
+interface Props {
+  lang: Lang
+  page: PageKey
+  class?: string
+}
+
+const { lang, page, class: className } = Astro.props
+const d = t(lang)
+const other: Lang = lang === 'fr' ? 'en' : 'fr'
+---
+
+<a
+  href={href(other, page)}
+  hreflang={other}
+  lang={other}
+  aria-label={d.nav.switchLabel}
+  class:list={['rounded-full border border-line px-3 py-1 text-sm text-ink-soft hover:border-ink hover:text-ink', className]}
+>{d.nav.switchTo}</a>
