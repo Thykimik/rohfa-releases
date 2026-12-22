@@ -7,6 +7,7 @@ import '@fontsource/geist/700.css'
 import '@fontsource/geist/800.css'
 import '@fontsource/geist-mono/400.css'
 import '@fontsource/geist-mono/500.css'
+import Logo from '../components/Logo.astro'
 import { t, href, type Lang, type PageKey } from '../i18n'
 
 interface Props {
@@ -48,7 +49,7 @@ const nav: { key: PageKey; label: string; url: string }[] = [
   <body>
     <header class="sticky top-0 z-10 border-b border-line bg-paper/85 backdrop-blur">
       <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3">
-        <a href={href(lang, 'home')} class="font-display text-2xl font-extrabold tracking-tight">Rohfa</a>
+        <a href={href(lang, 'home')} aria-label="Rohfa" class="text-2xl"><Logo wordmark /></a>
         <nav aria-label="Principal" class="flex flex-1 flex-wrap gap-x-6 text-[0.95rem]">
           {nav.map((n) => (
             <a
