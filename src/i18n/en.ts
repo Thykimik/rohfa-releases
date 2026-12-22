@@ -50,14 +50,13 @@ export const en: Dict = {
     running: 'Agent running',
   },
   steps: {
-    title: 'The life of a task',
-    lead: 'Five columns, from the first chat message to the published version.',
+    title: 'How it works',
+    lead: 'From the first chat message to the published version: every task becomes a PR you review before anything merges.',
     items: [
-      ['To do', 'You describe what you want in the chat. The agent proposes an epic and splits it into tasks.'],
-      ['In progress', 'Run starts one agent per task. It implements and opens a PR.'],
-      ['To validate', 'A PR is detected: the task waits for your review.'],
-      ['Validated', 'You reviewed the PR and validated the task.'],
-      ['Done', 'The Release console publishes the version and closes the tasks it contains.'],
+      { status: 'To do', title: 'The chat splits your idea into tasks', text: 'You describe what you want in the chat. The agent proposes an epic and splits it into tasks.' },
+      { status: 'In progress', title: 'Run starts one agent per task', text: 'Each Run starts an agent in a worktree and a branch dedicated to the task. You can run several in parallel.' },
+      { status: 'To validate', title: 'You review the PR and validate', text: 'The PR lands in “To validate”, with the CI status. You review it, then validate: agents never merge.' },
+      { status: 'Done', title: 'The release publishes the version', text: 'The built-in release suggests a version, pushes the tag and moves the delivered tasks to Done.' },
     ],
   },
   requirements: {
