@@ -11,7 +11,6 @@ export interface Release {
   /** Rendered notes per language; the source notes are English. */
   html: { fr: string; en: string }
   installerUrl: string | null
-  installerSize: number | null
 }
 
 interface ApiRelease {
@@ -98,7 +97,6 @@ async function load(): Promise<Release[]> {
         url: r.html_url,
         html: { fr: render(toFrench(notes, version)), en: render(notes) },
         installerUrl: installer?.browser_download_url ?? null,
-        installerSize: installer?.size ?? null,
       }
     })
 }
