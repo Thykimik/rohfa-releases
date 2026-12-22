@@ -1,7 +1,7 @@
 ---
 /**
  * Home page (FR and EN): hero (tagline, title, download button, link to the steps, trust line drawn from the
- * release data) with the large screenshot on a dark band, the steps of a task, the feature list, the files
+ * release data) with the large screenshot on a dark band, the strip of four trust claims, the steps of a task, the feature list, the files
  * (with the board illustration and a link to the data format in the docs), the requirements and the closing call to action. The trust line is hidden without release data.
  */
 import Base from '../layouts/Base.astro'
@@ -31,6 +31,15 @@ const downloadLabel = `${d.nav.download}${latest ? ` ${latest.version}` : ''}`
 // Full class strings so Tailwind can see them.
 const bars = ['border-todo', 'border-doing', 'border-review', 'border-valid', 'border-done']
 
+// Decorative 24 px line icons in currentColor, one per claim of the trust strip.
+const icons: Record<string, string> = {
+  merge: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6H12a4 4 0 0 1 4 4v0M3 3l18 18"/>',
+  files: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  refresh: '<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',
+}
+const iconColors = ['text-indigo', 'text-turquoise', 'text-coral', 'text-indigo']
+
 const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-semibold text-white hover:bg-night'
 ---
 
@@ -56,7 +65,21 @@ const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-se
 
   <div class="mx-auto max-w-6xl px-5">
 
-    <section id="comment-ca-marche" class="pt-28">
+    <section aria-label={d.proof.label} class="pt-10">
+      <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {d.proof.items.map((item, i) => (
+          <li class="flex items-start gap-3">
+            <svg viewBox="0 0 24 24" class={`mt-0.5 h-6 w-6 shrink-0 ${iconColors[i]}`} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[item.icon]}></svg>
+            <p class="text-[0.95rem] leading-snug text-ink">
+              {item.text}
+              {'link' in item && <a class="ml-1 whitespace-nowrap font-semibold text-indigo underline underline-offset-4 hover:text-night" href={href(lang, 'changelog')}>{item.link}</a>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="comment-ca-marche" class="pt-24">
       <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">{d.steps.title}</h2>
       <p class="mt-2 max-w-xl text-ink-soft">{d.steps.lead}</p>
       <ol class="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">

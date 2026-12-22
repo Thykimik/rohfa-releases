@@ -19,6 +19,15 @@ export const en: Dict = {
     how: 'How it works',
     trust: { version: 'Version {version}', date: 'released {date}', count: '{count} versions released since {since}', free: 'Free', platform: 'Windows' },
   },
+  proof: {
+    label: 'What you can count on',
+    items: [
+      { icon: 'merge', text: 'Agents never merge: you validate every PR.' },
+      { icon: 'files', text: 'Your data stays as files in your repository.' },
+      { icon: 'shield', text: 'No account, no telemetry.' },
+      { icon: 'refresh', text: 'Updated continuously.', link: 'See the changelog' },
+    ],
+  },
   features: {
     title: 'What Rohfa does',
     items: [

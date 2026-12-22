@@ -28,6 +28,15 @@ export const fr = {
     how: 'Comment ça marche',
     trust: { version: 'Version {version}', date: 'publiée le {date}', count: '{count} versions publiées depuis {since}', free: 'Gratuit', platform: 'Windows' },
   },
+  proof: {
+    label: 'Nos engagements',
+    items: [
+      { icon: 'merge', text: 'Les agents ne mergent jamais : c’est toi qui valides chaque PR.' },
+      { icon: 'files', text: 'Tes données restent des fichiers dans ton dépôt.' },
+      { icon: 'shield', text: 'Sans compte et sans télémétrie.' },
+      { icon: 'refresh', text: 'Mis à jour en continu.', link: 'Voir le changelog' },
+    ],
+  },
   features: {
     title: 'Ce que fait Rohfa',
     items: [
