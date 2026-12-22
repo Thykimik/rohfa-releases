@@ -1,18 +1,23 @@
 ---
 import Base from '../layouts/Base.astro'
-import { t, type Lang } from '../i18n'
-import { getReleases } from '../lib/releases'
+import type { Page } from 'astro'
+import { href, t, type Lang } from '../i18n'
+import type { Release } from '../lib/releases'
 
-interface Props { lang: Lang }
-const { lang } = Astro.props
+interface Props { lang: Lang; page: Page<Release> }
+const { lang, page } = Astro.props
 const d = t(lang)
-const releases = await getReleases()
+const releases = page.data
+const changelog = href(lang, 'changelog')
+// Page 1 lives at the changelog root, the others under <root>/<n>/.
+const pageUrl = (n: number) => (n === 1 ? changelog : `${changelog}${n}/`)
+const suffix = page.currentPage === 1 ? '' : `${page.currentPage}/`
 // Conventional Commits section titles come from the changelog generator in English.
 const headings: Record<string, string> = { Features: 'Nouveautés', 'Bug Fixes': 'Corrections', 'Performance Improvements': 'Performances' }
 const localize = (html: string) => lang === 'fr' ? html.replace(/<h3>([^<]+)<\/h3>/g, (m, h) => `<h3>${headings[h] ?? h}</h3>`) : html
 ---
 
-<Base lang={lang} page="changelog" title={d.changelog.title} description={d.changelog.lead}>
+<Base lang={lang} page="changelog" suffix={suffix} title={d.changelog.title} description={d.changelog.lead}>
   <div class="mx-auto max-w-6xl px-5"><div class="max-w-4xl">
     <div class="pt-14 pb-10 md:pt-20">
       <h1 class="font-display text-4xl font-extrabold tracking-tight md:text-6xl">{d.changelog.title}</h1>
@@ -32,5 +37,12 @@ const localize = (html: string) => lang === 'fr' ? html.replace(/<h3>([^<]+)<\/h
         <div class="prose prose-h3:mt-0 prose-h3:mb-2 prose-h3:text-base prose-ul:mt-0 prose-li:my-1" set:html={localize(r.html[lang])} />
       </article>
     ))}
+    {page.lastPage > 1 && (
+      <nav aria-label={d.changelog.pagesLabel} class="flex items-center justify-between gap-4 border-t border-line py-8 text-sm font-semibold">
+        {page.url.prev ? <a class="text-indigo underline underline-offset-4" rel="prev" href={pageUrl(page.currentPage - 1)}>← {d.changelog.newer}</a> : <span />}
+        <span class="font-normal text-ink-soft">{d.changelog.pageOf(page.currentPage, page.lastPage)}</span>
+        {page.url.next ? <a class="text-indigo underline underline-offset-4" rel="next" href={pageUrl(page.currentPage + 1)}>{d.changelog.older} →</a> : <span />}
+      </nav>
+    )}
   </div></div>
 </Base>

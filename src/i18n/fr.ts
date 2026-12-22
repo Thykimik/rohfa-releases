@@ -123,6 +123,10 @@ export const fr = {
     lead: 'L’historique des versions de Rohfa, généré à partir des commits de l’application.',
     empty: 'La liste des versions n’a pas pu être chargée pendant la construction du site.',
     download: 'Télécharger',
+    pagesLabel: 'Pages du changelog',
+    newer: 'Versions plus récentes',
+    older: 'Versions plus anciennes',
+    pageOf: (n: number, total: number) => `Page ${n} sur ${total}`,
   },
   roadmap: {
     title: 'Roadmap',

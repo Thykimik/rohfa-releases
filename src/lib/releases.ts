@@ -53,6 +53,9 @@ const render = (markdown: string) => unlinkPrivateRepo(marked.parse(markdown, { 
 /** Where the download buttons point: the latest installer, or the GitHub "latest release" page when release data is missing. */
 export const downloadUrl = (release?: Release) => release?.installerUrl ?? `${RELEASES_URL}/latest`
 
+/** Versions listed per page of the changelog. */
+export const CHANGELOG_PAGE_SIZE = 10
+
 let cache: Promise<Release[]> | undefined
 
 /**
