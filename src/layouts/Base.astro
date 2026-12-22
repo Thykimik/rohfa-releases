@@ -1,4 +1,9 @@
 ---
+/**
+ * Page shell shared by every page: head, header (nav, language switch, download button) and footer
+ * (logo, site and releases links, current version, language switch, credit). The link to the app
+ * repository only renders when APP_REPO_PUBLIC is true.
+ */
 import '../styles/global.css'
 import '@fontsource/geist/400.css'
 import '@fontsource/geist/500.css'
@@ -9,7 +14,8 @@ import '@fontsource/geist-mono/400.css'
 import '@fontsource/geist-mono/500.css'
 import Logo from '../components/Logo.astro'
 import LangSwitch from '../components/LangSwitch.astro'
-import { getReleases, downloadUrl } from '../lib/releases'
+import { getReleases, downloadUrl, RELEASES_URL } from '../lib/releases'
+import { APP_REPO_URL, APP_REPO_PUBLIC } from '../lib/app'
 import { t, href, type Lang, type PageKey } from '../i18n'
 
 interface Props {
@@ -33,6 +39,7 @@ const nav: { key: PageKey; label: string; url: string }[] = [
   { key: 'changelog', label: d.nav.changelog, url: href(lang, 'changelog') },
   { key: 'faq', label: d.nav.faq, url: href(lang, 'faq') },
 ]
+const footerNav = [{ label: d.nav.home, url: href(lang, 'home') }, ...nav]
 ---
 
 <!doctype html>
@@ -73,8 +80,25 @@ const nav: { key: PageKey; label: string; url: string }[] = [
     </header>
     <main><slot /></main>
     <footer class="mt-28 border-t border-line">
-      <div class="mx-auto max-w-6xl px-5 py-8 text-sm text-ink-soft">
-        <span class="font-display font-extrabold text-ink">Rohfa</span>
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 text-sm text-ink-soft md:flex-row md:items-start md:justify-between">
+        <div class="flex flex-col items-start gap-3">
+          <a href={href(lang, 'home')} aria-label="Rohfa" class="text-xl text-ink"><Logo wordmark /></a>
+          {latest && (
+            <p>
+              {d.footer.version}{" "}
+              <a href={`${href(lang, 'changelog')}#v${latest.version}`} class="font-mono text-ink hover:text-indigo">v{latest.version}</a>
+            </p>
+          )}
+          <LangSwitch lang={lang} page={page} />
+        </div>
+        <nav aria-label={d.footer.label} class="flex flex-wrap gap-x-6 gap-y-2 md:max-w-md md:justify-end">
+          {footerNav.map((n) => (
+            <a href={n.url} class="hover:text-ink">{n.label}</a>
+          ))}
+          <a href={RELEASES_URL} class="hover:text-ink">{d.footer.releases}</a>
+          {APP_REPO_PUBLIC && <a href={APP_REPO_URL} class="hover:text-ink">{d.footer.source}</a>}
+        </nav>
+        <p>{d.footer.madeBy} <a href="https://github.com/Thykimik" class="text-ink underline underline-offset-4 hover:text-indigo">Thykimik</a></p>
       </div>
     </footer>
   </body>
