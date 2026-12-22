@@ -1,11 +1,12 @@
 ---
 /**
  * Home page (FR and EN): hero (tagline, title, download button, link to the steps, trust line drawn from the
- * release data), the board illustration, the steps of a task, the feature list, the files, the requirements
- * and the closing call to action. The trust line is hidden without release data.
+ * release data) with the large screenshot on a dark band, the steps of a task, the feature list, the files
+ * (with the board illustration), the requirements and the closing call to action. The trust line is hidden without release data.
  */
 import Base from '../layouts/Base.astro'
 import Board from './Board.astro'
+import Screenshot from './Screenshot.astro'
 import { t, href, dateFormat, monthYearFormat, type Lang } from '../i18n'
 import { getReleases, getReleaseStats, downloadUrl } from '../lib/releases'
 import { inlineCode } from '../lib/text'
@@ -52,10 +53,16 @@ const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-se
         <a class="font-semibold underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-ink" href="#comment-ca-marche">{d.hero.how}</a>
       </div>
       {trustLine && <p class="mt-4 text-sm text-ink-soft">{trustLine.join(' · ')}</p>}
-      {/* The large screenshot (hero-board) will go here, under the text, once the screenshots task lands. */}
     </section>
+  </div>
 
-    <Board lang={lang} />
+  <div class="bg-night py-12 md:py-16">
+    <div class="mx-auto max-w-6xl px-5">
+      <Screenshot lang={lang} name="hero-board" eager />
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-5">
 
     <section id="comment-ca-marche" class="pt-28">
       <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">{d.steps.title}</h2>
@@ -82,12 +89,15 @@ const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-se
       </div>
     </section>
 
-    <section class="grid gap-10 pt-24 md:grid-cols-[1fr_20rem] md:items-start">
+    <section class="pt-24">
+    <div class="grid gap-10 md:grid-cols-[1fr_20rem] md:items-start">
       <div>
         <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">{d.files.title}</h2>
         <p class="mt-3 max-w-xl text-ink-soft [&_code]:rounded [&_code]:bg-wash [&_code]:px-1.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-ink" set:html={inlineCode(d.files.lead)} />
       </div>
       <pre class="overflow-x-auto rounded-xl border border-line bg-wash p-5 font-mono text-[0.8rem] leading-relaxed">{tree}</pre>
+    </div>
+    <div class="mt-10"><Board lang={lang} /></div>
     </section>
 
     <section class="pt-24">

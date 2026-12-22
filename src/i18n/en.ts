@@ -4,6 +4,13 @@ export const en: Dict = {
   lang: 'en',
   siteDesc: 'Rohfa: a simplified kanban project manager for Windows whose data is plain Markdown files, and which relies on an AI agent.',
   nav: { label: 'Main', home: 'Home', features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
+  screenshots: {
+    'hero-board': 'The Rohfa board of the “atelier-lumiere” project: tasks spread over five columns, from To do to Done.',
+    'step-chat': 'The Rohfa chat proposing an epic for the “atelier-lumiere” project and splitting it into tasks.',
+    'step-run': 'Several agents launched in parallel by Rohfa, each in its own worktree and branch, on the “atelier-lumiere” project.',
+    'step-review': 'A task of the “atelier-lumiere” project in “To review”, with its PR and CI status.',
+    'step-release': 'The Rohfa Release console publishing a version of the “atelier-lumiere” project and moving its tasks to Done.',
+  },
   hero: {
     eyebrow: 'Free Windows app',
     eyebrowOpen: 'Free and open source Windows app',
