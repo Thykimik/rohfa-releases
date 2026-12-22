@@ -30,9 +30,9 @@
   --color-valid: #0e9f9a;
   --color-done: #2e9e5b;
 
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --font-sans: 'Figtree', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+  --font-display: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', Consolas, Menlo, monospace;
 }
 
 @layer base {

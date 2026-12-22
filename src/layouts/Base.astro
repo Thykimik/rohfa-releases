@@ -1,5 +1,12 @@
 ---
 import '../styles/global.css'
+import '@fontsource/geist/400.css'
+import '@fontsource/geist/500.css'
+import '@fontsource/geist/600.css'
+import '@fontsource/geist/700.css'
+import '@fontsource/geist/800.css'
+import '@fontsource/geist-mono/400.css'
+import '@fontsource/geist-mono/500.css'
 import { t, href, type Lang, type PageKey } from '../i18n'
 
 interface Props {
@@ -37,12 +44,6 @@ const nav: { key: PageKey; label: string; url: string }[] = [
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="alternate" hreflang="fr" href={new URL(href('fr', page), Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(href('en', page), Astro.site)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
   </head>
   <body>
     <header class="sticky top-0 z-10 border-b border-line bg-paper/85 backdrop-blur">
