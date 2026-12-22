@@ -67,6 +67,35 @@ export const en: Dict = {
       { status: 'Done', title: 'The release publishes the version', text: 'The built-in release suggests a version, pushes the tag and moves the delivered tasks to Done.' },
     ],
   },
+  trust: {
+    title: 'Why trust it',
+    lead: 'You are handing a repository and a GitHub token to a desktop app: here is what it does with your data, what it sends over the network, and what keeps it on a leash.',
+    data: { title: 'Local data', text: 'Everything stays in `.rohfa/`, as Markdown and JSON, in your repository. No account, no database.' },
+    network: { title: 'No telemetry', text: 'Outside collab projects (still in development), Rohfa only calls the network for the AI agent, for git and gh, and to check for updates on this releases repository.' },
+    guards: {
+      title: 'Safeguards',
+      items: [
+        'Your GitHub token is encrypted by the system (Windows) and never appears in a file, in the environment or in an agent prompt.',
+        'The MCP server that serves your agents only listens locally, on your machine.',
+        'A script shared by a project is confirmed by you before its first run, then again whenever it changes.',
+        'The application window is sandboxed.',
+        'An agent can only do what your permissions allow: choose them. Rohfa does not isolate it beyond that.',
+      ],
+    },
+    security: 'Read the full threat model',
+    source: 'See the source code',
+    installer: {
+      title: 'An unsigned installer',
+      text: 'The installer is not signed with a code-signing certificate, which costs money: Windows SmartScreen therefore treats it as an unknown publisher and shows “Windows protected your PC”. That is expected. To continue:',
+      steps: ['More info', 'Run anyway'],
+      faq: 'See the FAQ answer',
+    },
+    author: {
+      title: 'A word from the author',
+      text: 'Rohfa is first of all my everyday tool. I built it for developers who work with coding agents, and I keep evolving it with what I live through using it.',
+      signature: 'Thykimik',
+    },
+  },
   requirements: {
     title: 'Requirements',
     items: [

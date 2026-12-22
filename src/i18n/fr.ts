@@ -76,6 +76,35 @@ export const fr = {
       { status: 'Terminé', title: 'La release publie la version', text: 'La release intégrée propose une version, pousse le tag et passe les tâches livrées en Terminé.' },
     ],
   },
+  trust: {
+    title: 'Pourquoi lui faire confiance',
+    lead: 'Tu confies un dépôt et un token GitHub à une application de bureau : voici ce qu’elle fait de tes données, ce qu’elle envoie sur le réseau, et ce qui la garde en laisse.',
+    data: { title: 'Des données locales', text: 'Tout reste dans `.rohfa/`, en Markdown et en JSON, dans ton dépôt. Pas de compte, pas de base de données.' },
+    network: { title: 'Pas de télémétrie', text: 'Hors projets collab (encore en développement), Rohfa n’appelle le réseau que pour l’agent IA, pour git et gh, et pour vérifier les mises à jour sur ce dépôt de releases.' },
+    guards: {
+      title: 'Des garde-fous',
+      items: [
+        'Ton token GitHub est chiffré par le système (Windows) et ne figure jamais dans un fichier, dans l’environnement ni dans le prompt d’un agent.',
+        'Le serveur MCP qui sert tes agents n’écoute qu’en local, sur ta machine.',
+        'Un script partagé par un projet est confirmé par toi avant son premier lancement, puis à chaque changement.',
+        'La fenêtre de l’application est sandboxée.',
+        'Un agent ne peut faire que ce que tes permissions l’autorisent : choisis-les. Rohfa ne l’isole pas pour autant.',
+      ],
+    },
+    security: 'Lire le modèle de menace complet',
+    source: 'Voir le code source',
+    installer: {
+      title: 'Un installeur non signé',
+      text: 'L’installeur n’est pas signé avec un certificat de code, qui coûte de l’argent : Windows SmartScreen le traite donc comme un éditeur inconnu et affiche « Windows a protégé votre PC ». C’est normal. Pour continuer :',
+      steps: ['Informations complémentaires', 'Exécuter quand même'],
+      faq: 'Voir la réponse de la FAQ',
+    },
+    author: {
+      title: 'Un mot de l’auteur',
+      text: 'Rohfa est d’abord mon outil de tous les jours. Je l’ai conçu pour les développeurs qui travaillent avec des agents de code, et je le fais évoluer avec ce que j’y vis.',
+      signature: 'Thykimik',
+    },
+  },
   requirements: {
     title: 'Prérequis',
     items: [

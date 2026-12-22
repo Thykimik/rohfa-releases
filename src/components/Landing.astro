@@ -2,7 +2,7 @@
 /**
  * Home page (FR and EN): hero (tagline, title, download button, link to the steps, trust line drawn from the
  * release data) with the large screenshot on a dark band, the strip of four trust claims, the four illustrated steps (screenshot and status marker each), the bento grid of feature cards (each with a decorative mini-visual), the files
- * (with the board illustration and a link to the data format in the docs), the requirements and the closing call to action. The trust line is hidden without release data.
+ * (with the board illustration and a link to the data format in the docs), the "why trust it" section (local data, network, safeguards, unsigned installer with the SmartScreen steps, the author's word; the links to the app repository only render when APP_REPO_PUBLIC is true), the requirements and the closing call to action. The trust line is hidden without release data.
  */
 import Base from '../layouts/Base.astro'
 import Board from './Board.astro'
@@ -11,7 +11,7 @@ import Screenshot from './Screenshot.astro'
 import { t, href, dateFormat, monthYearFormat, type Lang } from '../i18n'
 import { getReleases, getReleaseStats, downloadUrl } from '../lib/releases'
 import { inlineCode } from '../lib/text'
-import { APP_REPO_PUBLIC } from '../lib/app'
+import { APP_REPO_PUBLIC, APP_REPO_URL } from '../lib/app'
 
 interface Props { lang: Lang }
 const { lang } = Astro.props
@@ -47,7 +47,10 @@ const featureSpans = ['md:col-span-2 lg:col-span-4', 'lg:col-span-2', 'lg:col-sp
 const featureKinds = ['queue', 'ci', 'chat', 'notes', 'release', 'projects'] as const
 const featureAccents = ['bg-indigo', 'bg-coral', 'bg-turquoise', 'bg-indigo', 'bg-coral', 'bg-turquoise']
 
-const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-semibold text-white hover:bg-night'
+const code = '[&_code]:rounded [&_code]:bg-wash [&_code]:px-1.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-ink'
+const link = 'font-semibold text-indigo underline underline-offset-4 hover:text-night'
+
+const btn ='inline-flex items-center rounded-button bg-indigo px-5 py-3 font-semibold text-white hover:bg-night'
 ---
 
 <Base lang={lang} page="home" title={d.hero.title}>
@@ -129,6 +132,46 @@ const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-se
         <a class="mt-4 inline-block font-semibold text-indigo underline underline-offset-4 hover:text-night" href={`${href(lang, 'docs')}#donnees`}>{d.files.docs}</a>
     </div>
     <div class="mt-10"><Board lang={lang} /></div>
+    </section>
+
+    <section id="confiance" class="pt-24">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">{d.trust.title}</h2>
+      <p class="mt-3 max-w-2xl text-ink-soft">{d.trust.lead}</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <div class="rounded-card border border-line bg-white p-6 shadow-card md:p-7">
+          <h3 class="font-display text-xl font-bold tracking-tight">{d.trust.data.title}</h3>
+          <p class={`mt-2 text-ink-soft ${code}`} set:html={inlineCode(d.trust.data.text)} />
+          <h3 class="mt-6 font-display text-xl font-bold tracking-tight">{d.trust.network.title}</h3>
+          <p class="mt-2 text-ink-soft">{d.trust.network.text}</p>
+        </div>
+        <div class="rounded-card border border-line bg-white p-6 shadow-card md:p-7">
+          <h3 class="font-display text-xl font-bold tracking-tight">{d.trust.guards.title}</h3>
+          <ul class="mt-3 space-y-2 text-ink-soft">
+            {d.trust.guards.items.map((item) => (
+              <li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-turquoise" aria-hidden="true"></span>{item}</li>
+            ))}
+          </ul>
+          {APP_REPO_PUBLIC && (
+            <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <a class={link} href={`${APP_REPO_URL}/blob/master/docs/security.md`}>{d.trust.security}</a>
+              <a class={link} href={APP_REPO_URL}>{d.trust.source}</a>
+            </p>
+          )}
+        </div>
+        <div class="rounded-card border border-line bg-white p-6 shadow-card md:p-7">
+          <h3 class="font-display text-xl font-bold tracking-tight">{d.trust.installer.title}</h3>
+          <p class="mt-2 text-ink-soft">{d.trust.installer.text}</p>
+          <ol class="mt-3 list-decimal space-y-1 pl-5 text-ink-soft marker:font-semibold">
+            {d.trust.installer.steps.map((step) => <li>« <strong class="text-ink">{step}</strong> »</li>)}
+          </ol>
+          <a class={`mt-4 inline-block ${link}`} href={`${href(lang, 'faq')}#smartscreen`}>{d.trust.installer.faq}</a>
+        </div>
+        <figure class="rounded-card bg-night p-6 text-white md:p-7">
+          <figcaption class="font-display text-xl font-bold tracking-tight">{d.trust.author.title}</figcaption>
+          <blockquote class="mt-2 text-white/85">{d.trust.author.text}</blockquote>
+          <p class="mt-4 font-semibold">— <a class="underline underline-offset-4 hover:text-white/80" href="https://github.com/Thykimik">{d.trust.author.signature}</a></p>
+        </figure>
+      </div>
     </section>
 
     <section class="pt-24">
