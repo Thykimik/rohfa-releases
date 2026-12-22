@@ -12,7 +12,7 @@ Read the rohfa folder and try to create a readme accordingly`
 export const fr = {
   lang: 'fr',
   siteDesc: 'Rohfa : un gestionnaire de projet simplifié (kanban) pour Windows, dont les données sont de simples fichiers Markdown et qui s’appuie sur un agent IA.',
-  nav: { label: 'Principal', features: 'Fonctionnalités', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
+  nav: { label: 'Principal', home: 'Accueil', features: 'Fonctionnalités', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
   hero: {
     eyebrow: 'Application de bureau pour Windows',
     title: 'Le gestionnaire de projet que ton agent IA sait lire.',
@@ -57,6 +57,7 @@ export const fr = {
     ],
   },
   cta: { title: 'Essaie Rohfa', text: 'Installe-le, ouvre un dossier de projet, et crée ta première tâche.' },
+  footer: { label: 'Pied de page', releases: 'Releases GitHub', version: 'Version actuelle', source: 'Code source', madeBy: 'Fait par' },
   docs: {
     title: 'Documentation',
     lead: 'L’essentiel pour installer Rohfa et comprendre comment il range tes données.',

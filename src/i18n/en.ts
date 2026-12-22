@@ -3,7 +3,7 @@ import type { Dict } from './index'
 export const en: Dict = {
   lang: 'en',
   siteDesc: 'Rohfa: a simplified kanban project manager for Windows whose data is plain Markdown files, and which relies on an AI agent.',
-  nav: { label: 'Main', features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
+  nav: { label: 'Main', home: 'Home', features: 'Features', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
   hero: {
     eyebrow: 'Desktop app for Windows',
     title: 'The project manager your AI agent can read.',
@@ -48,6 +48,7 @@ export const en: Dict = {
     ],
   },
   cta: { title: 'Try Rohfa', text: 'Install it, open a project folder, and create your first task.' },
+  footer: { label: 'Footer', releases: 'GitHub releases', version: 'Current version', source: 'Source code', madeBy: 'Made by' },
   docs: {
     title: 'Documentation',
     lead: 'The essentials to install Rohfa and understand how it stores your data.',
