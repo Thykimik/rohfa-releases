@@ -42,7 +42,7 @@ const lines = taskExample.split('\n')
 const sep = lines.findIndex((l, i) => i > 0 && l === '---')
 ---
 
-<div class="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-30px_rgba(20,33,61,0.45)] lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+<div class="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-frame border border-line bg-white shadow-frame lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
   <div class="overflow-x-auto bg-wash/60 p-4" role="img" aria-label={d.steps.lead}>
     <div class="grid min-w-[40rem] grid-cols-5 gap-3">
       {d.steps.items.map(([name], i) => (
@@ -52,7 +52,7 @@ const sep = lines.findIndex((l, i) => i > 0 && l === '---')
           </div>
           <div class="flex flex-col gap-2">
             {cards[lang][i].map((c) => (
-              <div class={`rounded-lg border bg-white p-2.5 text-[0.8rem] leading-snug ${c.live ? 'border-cobalt ring-2 ring-cobalt/25' : 'border-line'}`}>
+              <div class={`rounded-lg border bg-white p-2.5 text-[0.8rem] leading-snug ${c.live ? 'border-indigo ring-2 ring-indigo/25' : 'border-line'}`}>
                 <div class="mb-1 flex items-center justify-between text-[0.7rem] text-ink-soft">
                   <span>#{c.n}</span><span>{c.type}</span>
                 </div>
