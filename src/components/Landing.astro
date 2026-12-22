@@ -1,11 +1,12 @@
 ---
 /**
  * Home page (FR and EN): hero (tagline, title, download button, link to the steps, trust line drawn from the
- * release data) with the large screenshot on a dark band, the strip of four trust claims, the four illustrated steps (screenshot and status marker each), the bento grid of feature cards, the files
+ * release data) with the large screenshot on a dark band, the strip of four trust claims, the four illustrated steps (screenshot and status marker each), the bento grid of feature cards (each with a decorative mini-visual), the files
  * (with the board illustration and a link to the data format in the docs), the requirements and the closing call to action. The trust line is hidden without release data.
  */
 import Base from '../layouts/Base.astro'
 import Board from './Board.astro'
+import FeatureVisual from './FeatureVisual.astro'
 import Screenshot from './Screenshot.astro'
 import { t, href, dateFormat, monthYearFormat, type Lang } from '../i18n'
 import { getReleases, getReleaseStats, downloadUrl } from '../lib/releases'
@@ -43,6 +44,7 @@ const iconColors = ['text-indigo', 'text-turquoise', 'text-coral', 'text-indigo'
 
 // Bento layout: one colspan per card on the 6-column grid, and a brand accent each (full class strings for Tailwind).
 const featureSpans = ['md:col-span-2 lg:col-span-4', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'md:col-span-2 lg:col-span-4']
+const featureKinds = ['queue', 'ci', 'chat', 'notes', 'release', 'projects'] as const
 const featureAccents = ['bg-indigo', 'bg-coral', 'bg-turquoise', 'bg-indigo', 'bg-coral', 'bg-turquoise']
 
 const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-semibold text-white hover:bg-night'
@@ -114,6 +116,7 @@ const btn = 'inline-flex items-center rounded-button bg-indigo px-5 py-3 font-se
             <span class={`absolute inset-x-0 top-0 h-1 ${featureAccents[i]}`} aria-hidden="true"></span>
             <h3 class="font-display text-xl font-bold tracking-tight">{f.title}</h3>
             <p class="mt-2 max-w-xl text-ink-soft">{f.text}</p>
+            <FeatureVisual lang={lang} kind={featureKinds[i]} />
           </li>
         ))}
       </ul>

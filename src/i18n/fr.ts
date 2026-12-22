@@ -48,6 +48,14 @@ export const fr = {
       { title: 'Plusieurs projets, coût en tokens visible', text: 'Garde plusieurs projets ouverts en même temps. La consommation de tokens et le coût s’affichent par tour de chat et par job.' },
     ],
   },
+  visuals: {
+    queue: { title: 'À suivre', next: 'Suivante', items: ['Filtrer le tableau par epic', 'Corriger le tri des tâches', 'Documenter le format des notes', 'Ajouter un README'] },
+    ci: { pr: 'Filtrer le tableau par epic', checks: [['build', true], ['lint', true], ['tests', false]], fix: 'Corriger la CI' },
+    chat: { message: 'Voici la maquette de l’écran d’accueil.', file: 'maquette-accueil.pdf', agents: ['Claude Code', 'Codex'] },
+    notes: { noteLabel: 'Note', note: 'Idée : filtrer par epic', epicLabel: 'Epic', epic: 'Filtrer le tableau par epic', tasks: ['Ajouter le sélecteur d’epic', 'Filtrer les cartes', 'Mémoriser le choix'] },
+    release: { title: 'Release', version: 'v0.62.0', steps: ['Version proposée', 'Tag poussé', 'Release publiée'], done: '3 tâches terminées' },
+    projects: { tabs: ['atelier-lumiere', 'api-devis', 'site-vitrine'], tokens: '48 200 tokens', cost: '0,42 $' },
+  },
   files: {
     title: 'Des fichiers, pas une base de données',
     lead: 'Un projet est un dossier sur disque. Tout ce que gère Rohfa vit dans `.rohfa/`, en Markdown avec frontmatter YAML ou en JSON. Ton agent IA, ton éditeur ou n’importe quel script peut donc lire et modifier les tâches directement, et, si tu commites ce dossier, Git en garde l’historique.',

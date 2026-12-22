@@ -39,6 +39,14 @@ export const en: Dict = {
       { title: 'Many projects, visible token cost', text: 'Keep several projects open at once. Token usage and cost show per chat turn and per job.' },
     ],
   },
+  visuals: {
+    queue: { title: 'Up next', next: 'Next', items: ['Filter the board by epic', 'Fix task sorting', 'Document the note format', 'Add a readme'] },
+    ci: { pr: 'Filter the board by epic', checks: [['build', true], ['lint', true], ['tests', false]], fix: 'Fix CI' },
+    chat: { message: 'Here is the home screen mockup.', file: 'home-mockup.pdf', agents: ['Claude Code', 'Codex'] },
+    notes: { noteLabel: 'Note', note: 'Idea: filter by epic', epicLabel: 'Epic', epic: 'Filter the board by epic', tasks: ['Add the epic picker', 'Filter the cards', 'Remember the choice'] },
+    release: { title: 'Release', version: 'v0.62.0', steps: ['Version proposed', 'Tag pushed', 'Release published'], done: '3 tasks done' },
+    projects: { tabs: ['atelier-lumiere', 'api-devis', 'site-vitrine'], tokens: '48,200 tokens', cost: '$0.42' },
+  },
   files: {
     title: 'Files, not a database',
     lead: 'A project is a folder on disk. Everything Rohfa manages lives in `.rohfa/`, as Markdown with YAML frontmatter or as JSON. Your AI agent, your editor or any script can read and edit tasks directly, and, if you commit that folder, Git keeps the history.',
