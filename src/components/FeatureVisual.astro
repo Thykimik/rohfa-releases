@@ -1,0 +1,111 @@
+---
+/**
+ * Decorative mini-visual of one feature card, drawn in HTML/CSS in the spirit of Board.astro: a variant per card
+ * (queue, CI, chat, notes, releases, projects and costs), hidden from assistive technology since the card text
+ * carries the information. Task statuses take their status color; CI results use ✓ / ✗ in brand colors.
+ * Its texts come from `d.visuals`; the content is an example, not a screenshot.
+ */
+import { t, type Lang } from '../i18n'
+
+interface Props { lang: Lang; kind: 'queue' | 'ci' | 'chat' | 'notes' | 'release' | 'projects' }
+const { lang, kind } = Astro.props
+const v = t(lang).visuals
+
+const box = 'min-w-0 rounded-lg border border-line bg-white px-3 py-2 text-[0.8rem] leading-snug text-ink'
+---
+
+<div aria-hidden="true" class="mt-6 min-w-0 select-none overflow-hidden rounded-lg bg-wash/70 p-3 md:p-4">
+  {kind === 'queue' && (
+    <div class="space-y-2">
+      <p class="text-[0.72rem] font-semibold uppercase tracking-wide text-ink-soft">{v.queue.title}</p>
+      {v.queue.items.map((item, i) => (
+        <div class={`flex items-center gap-2 ${box} ${i === 0 ? 'border-indigo ring-2 ring-indigo/25 shadow-card' : ''}`}>
+          <span class="w-4 shrink-0 text-center text-[0.72rem] text-ink-soft">{i + 1}</span>
+          <span class="size-2.5 shrink-0 rounded-full bg-todo"></span>
+          <span class="min-w-0 flex-1 truncate font-medium">{item}</span>
+          {i === 0 && <span class="shrink-0 rounded bg-indigo px-1.5 py-0.5 text-[0.68rem] font-semibold text-white">{v.queue.next}</span>}
+        </div>
+      ))}
+    </div>
+  )}
+
+  {kind === 'ci' && (
+    <div class={`space-y-2 ${box}`}>
+      <p class="truncate font-semibold"><span class="text-ink-soft">#68</span> {v.ci.pr}</p>
+      <ul class="space-y-1">
+        {v.ci.checks.map(([name, ok]) => (
+          <li class="flex items-center gap-2">
+            <span class={`w-4 shrink-0 text-center font-bold ${ok ? 'text-night' : 'text-coral'}`}>{ok ? '✓' : '✗'}</span>
+            <span class="min-w-0 flex-1 truncate">{name}</span>
+          </li>
+        ))}
+      </ul>
+      <span class="inline-block max-w-full truncate rounded-button bg-indigo px-2.5 py-1 text-[0.75rem] font-semibold text-white">{v.ci.fix}</span>
+    </div>
+  )}
+
+  {kind === 'chat' && (
+    <div class="space-y-2">
+      <div class={`${box} ml-auto w-fit max-w-full`}>
+        <p class="truncate">{v.chat.message}</p>
+        <p class="mt-1.5 flex items-center gap-1.5 rounded bg-wash px-2 py-1 font-mono text-[0.72rem]">
+          <span class="shrink-0">📎</span><span class="min-w-0 truncate">{v.chat.file}</span>
+        </p>
+      </div>
+      <div class="flex min-w-0 items-center gap-1.5 text-[0.75rem] font-medium">
+        {v.chat.agents.map((agent, i) => (
+          <span class={`truncate rounded-full border px-2.5 py-0.5 ${i === 0 ? 'border-indigo bg-indigo text-white' : 'border-line bg-white text-ink'}`}>{agent}</span>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === 'notes' && (
+    <div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-stretch">
+      <div class={`${box} sm:flex-1`}>
+        <p class="text-[0.7rem] text-ink-soft">{v.notes.noteLabel}</p>
+        <p class="truncate font-medium">{v.notes.note}</p>
+      </div>
+      <span class="self-center text-ink-soft">→</span>
+      <div class={`${box} border-indigo sm:flex-1`}>
+        <p class="text-[0.7rem] font-semibold text-indigo">{v.notes.epicLabel}</p>
+        <p class="truncate font-medium">{v.notes.epic}</p>
+        <ul class="mt-1.5 space-y-1">
+          {v.notes.tasks.map((task) => (
+            <li class="flex items-center gap-1.5 text-[0.75rem]"><span class="size-2 shrink-0 rounded-full bg-todo"></span><span class="min-w-0 truncate">{task}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )}
+
+  {kind === 'release' && (
+    <div class={`space-y-2 ${box}`}>
+      <p class="flex items-center justify-between gap-2 font-semibold">
+        <span class="truncate">{v.release.title}</span>
+        <span class="shrink-0 rounded bg-night px-1.5 py-0.5 font-mono text-[0.72rem] text-white">{v.release.version}</span>
+      </p>
+      <ol class="space-y-1">
+        {v.release.steps.map((step) => (
+          <li class="flex items-center gap-2"><span class="w-4 shrink-0 text-center font-bold text-night">✓</span><span class="min-w-0 flex-1 truncate">{step}</span></li>
+        ))}
+      </ol>
+      <p class="flex items-center gap-1.5 text-[0.75rem] font-medium"><span class="size-2.5 shrink-0 rounded-full bg-done"></span><span class="truncate">{v.release.done}</span></p>
+    </div>
+  )}
+
+  {kind === 'projects' && (
+    <div class="space-y-2">
+      <div class="flex min-w-0 gap-1 text-[0.75rem] font-medium">
+        {v.projects.tabs.map((tab, i) => (
+          <span class={`min-w-0 truncate rounded-t-md border border-b-0 px-2.5 py-1 ${i === 0 ? 'border-line bg-white text-ink' : 'border-transparent text-ink-soft'}`}>{tab}</span>
+        ))}
+      </div>
+      <p class={`flex flex-wrap items-center gap-x-3 gap-y-1 font-mono ${box}`}>
+        <span class="inline-block size-2 shrink-0 rounded-full bg-turquoise motion-safe:animate-pulse"></span>
+        <span class="truncate">{v.projects.tokens}</span>
+        <span class="truncate font-semibold">{v.projects.cost}</span>
+      </p>
+    </div>
+  )}
+</div>
