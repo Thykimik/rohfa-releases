@@ -23,9 +23,11 @@ interface Props {
   page: PageKey
   title: string
   description?: string
+  /** Appended to the page path of the language alternates, e.g. "2/" for page 2 of the changelog. */
+  suffix?: string
 }
 
-const { lang, page, title, description } = Astro.props
+const { lang, page, title, description, suffix = '' } = Astro.props
 const d = t(lang)
 const other: Lang = lang === 'fr' ? 'en' : 'fr'
 const latest = (await getReleases())[0]
@@ -53,15 +55,15 @@ const footerNav = [{ label: d.nav.home, url: href(lang, 'home') }, ...nav]
     <meta property="og:description" content={desc} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="alternate" hreflang="fr" href={new URL(href('fr', page), Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(href('en', page), Astro.site)} />
+    <link rel="alternate" hreflang="fr" href={new URL(href('fr', page) + suffix, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', page) + suffix, Astro.site)} />
   </head>
   <body>
     <header class="sticky top-0 z-10 border-b border-line bg-paper/85 backdrop-blur">
       <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-5 py-2 md:py-3">
         <a href={href(lang, 'home')} aria-label="Rohfa" class="text-2xl"><Logo wordmark /></a>
         <div class="ml-auto flex items-center gap-2 md:order-3">
-          <LangSwitch lang={lang} page={page} />
+          <LangSwitch lang={lang} page={page} suffix={suffix} />
           <a
             href={downloadUrl(latest)}
             class="inline-flex items-center rounded-button bg-indigo px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-night"
@@ -89,7 +91,7 @@ const footerNav = [{ label: d.nav.home, url: href(lang, 'home') }, ...nav]
               <a href={`${href(lang, 'changelog')}#v${latest.version}`} class="font-mono text-ink hover:text-indigo">v{latest.version}</a>
             </p>
           )}
-          <LangSwitch lang={lang} page={page} />
+          <LangSwitch lang={lang} page={page} suffix={suffix} />
         </div>
         <nav aria-label={d.footer.label} class="flex flex-wrap gap-x-6 gap-y-2 md:max-w-md md:justify-end">
           {footerNav.map((n) => (

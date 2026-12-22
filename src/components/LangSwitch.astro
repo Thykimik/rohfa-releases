@@ -8,16 +8,18 @@ import { t, href, type Lang, type PageKey } from '../i18n'
 interface Props {
   lang: Lang
   page: PageKey
+  /** Appended to the page path, e.g. "2/" for page 2 of the paginated changelog. */
+  suffix?: string
   class?: string
 }
 
-const { lang, page, class: className } = Astro.props
+const { lang, page, suffix = '', class: className } = Astro.props
 const d = t(lang)
 const other: Lang = lang === 'fr' ? 'en' : 'fr'
 ---
 
 <a
-  href={href(other, page)}
+  href={href(other, page) + suffix}
   hreflang={other}
   lang={other}
   aria-label={d.nav.switchLabel}

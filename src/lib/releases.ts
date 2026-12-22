@@ -53,12 +53,35 @@ const render = (markdown: string) => unlinkPrivateRepo(marked.parse(markdown, { 
 /** Where the download buttons point: the latest installer, or the GitHub "latest release" page when release data is missing. */
 export const downloadUrl = (release?: Release) => release?.installerUrl ?? `${RELEASES_URL}/latest`
 
+/** Versions listed per page of the changelog. */
+export const CHANGELOG_PAGE_SIZE = 10
+
 let cache: Promise<Release[]> | undefined
 
-/** Fetched once at build time; an empty list (offline, rate limit) degrades to plain links to GitHub. */
+/**
+ * Every published release (no drafts, no pre-releases), fetched once at build time; an empty list
+ * (offline, rate limit, any failing page) degrades to plain links to GitHub.
+ */
 export function getReleases(): Promise<Release[]> {
   cache ??= load()
   return cache
+}
+
+/** What the hero's trust line shows; null without release data, so the line is hidden rather than wrong. */
+export interface ReleaseStats {
+  latest: Release
+  /** Number of published versions. */
+  count: number
+  /** Publication date of the oldest version, whatever order the API returned. */
+  firstDate: string
+}
+
+export async function getReleaseStats(): Promise<ReleaseStats | null> {
+  const releases = await getReleases()
+  if (releases.length === 0) return null
+  const byDate = (a: Release, b: Release) => Date.parse(a.date) - Date.parse(b.date)
+  const sorted = [...releases].sort(byDate)
+  return { latest: sorted[sorted.length - 1], count: releases.length, firstDate: sorted[0].date }
 }
 
 async function load(): Promise<Release[]> {
@@ -80,15 +103,30 @@ async function load(): Promise<Release[]> {
     })
 }
 
-/** Only the network call is allowed to fail softly; a bug in the mapping above should break the build. */
+/** Page size sent to the GitHub API (its maximum is 100); a page with fewer items than this is the last one. */
+const PER_PAGE = 100
+/** Safety bound on the loop: 50 pages is 5000 releases. */
+const MAX_PAGES = 50
+
+/**
+ * Only the network call is allowed to fail softly; a bug in the mapping above should break the build.
+ * Pages are read until one comes back incomplete. If any page fails the result is empty, never partial:
+ * a partial list would give a wrong version count and a wrong first-release date.
+ */
 async function fetchReleases(): Promise<ApiRelease[]> {
   try {
     const token = process.env.GITHUB_TOKEN
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, {
-      headers: { Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }) },
-    })
-    if (!res.ok) throw new Error(`GitHub API ${res.status}`)
-    return (await res.json()) as ApiRelease[]
+    const all: ApiRelease[] = []
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=${PER_PAGE}&page=${page}`, {
+        headers: { Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }) },
+      })
+      if (!res.ok) throw new Error(`GitHub API ${res.status} (page ${page})`)
+      const batch = (await res.json()) as ApiRelease[]
+      all.push(...batch)
+      if (batch.length < PER_PAGE) return all
+    }
+    throw new Error(`more than ${MAX_PAGES} pages of releases`)
   } catch (err) {
     console.warn(`[releases] ${err instanceof Error ? err.message : err}: building without release data`)
     return []

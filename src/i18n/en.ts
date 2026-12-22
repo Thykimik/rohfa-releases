@@ -114,6 +114,10 @@ export const en: Dict = {
     lead: 'The version history of Rohfa, generated from the application’s commits. Release notes are written in French and translated here.',
     empty: 'The version list could not be loaded while building the site.',
     download: 'Download',
+    pagesLabel: 'Changelog pages',
+    newer: 'Newer versions',
+    older: 'Older versions',
+    pageOf: (n: number, total: number) => `Page ${n} of ${total}`,
   },
   roadmap: {
     title: 'Roadmap',
