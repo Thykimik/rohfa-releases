@@ -1,0 +1,49 @@
+---
+/**
+ * App screenshot in a dark Windows-style window frame (title bar, brand glow, shadow). The images live in
+ * src/assets/screenshots/ under fixed names and are the same in FR and EN; replacing a file is enough to
+ * update the page. The name table uses static imports, so a missing or renamed file breaks the build.
+ * Lazy by default; `eager` loads the image at once with a high fetch priority (the hero).
+ */
+import { Image } from 'astro:assets'
+import heroBoard from '../assets/screenshots/hero-board.png'
+import stepChat from '../assets/screenshots/step-chat.png'
+import stepRun from '../assets/screenshots/step-run.png'
+import stepReview from '../assets/screenshots/step-review.png'
+import stepRelease from '../assets/screenshots/step-release.png'
+import { t, type Lang } from '../i18n'
+
+const images = {
+  'hero-board': heroBoard,
+  'step-chat': stepChat,
+  'step-run': stepRun,
+  'step-review': stepReview,
+  'step-release': stepRelease,
+}
+
+interface Props { lang: Lang; name: keyof typeof images; eager?: boolean; sizes?: string }
+// Default `sizes` matches the max-w-6xl container (72rem, 1.25rem padding on each side).
+const { lang, name, eager = false, sizes = '(min-width: 72rem) 1132px, calc(100vw - 2.5rem)' } = Astro.props
+const alt = t(lang).screenshots[name]
+---
+
+<div class="relative">
+  <div aria-hidden="true" class="absolute -inset-x-6 -inset-y-6 -z-10 rounded-frame bg-gradient-to-r from-indigo/40 via-turquoise/25 to-coral/30 blur-3xl"></div>
+  <div class="overflow-hidden rounded-frame bg-[#0f1020] shadow-frame ring-1 ring-white/10">
+    <div aria-hidden="true" class="flex h-9 items-center justify-end gap-1 bg-[#1b1c33] px-3 text-white/60">
+      <span class="mr-auto size-2.5 rounded-full bg-indigo"></span>
+      <svg class="size-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 6h8" /></svg>
+      <svg class="ml-3 size-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="2.5" y="2.5" width="7" height="7" /></svg>
+      <svg class="ml-3 size-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 2l8 8M10 2l-8 8" /></svg>
+    </div>
+    <Image
+      src={images[name]}
+      alt={alt}
+      widths={[640, 960, 1280, 1920]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="block h-auto w-full"
+    />
+  </div>
+</div>

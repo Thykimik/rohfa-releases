@@ -13,6 +13,13 @@ export const fr = {
   lang: 'fr',
   siteDesc: 'Rohfa : un gestionnaire de projet simplifié (kanban) pour Windows, dont les données sont de simples fichiers Markdown et qui s’appuie sur un agent IA.',
   nav: { label: 'Principal', home: 'Accueil', features: 'Fonctionnalités', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
+  screenshots: {
+    'hero-board': 'Le tableau Rohfa du projet « atelier-lumiere » : les tâches réparties en cinq colonnes, de À faire à Terminé.',
+    'step-chat': 'Le chat de Rohfa qui propose une epic pour le projet « atelier-lumiere » et la découpe en tâches.',
+    'step-run': 'Plusieurs agents lancés en parallèle par Rohfa, chacun dans son worktree et sa branche, sur le projet « atelier-lumiere ».',
+    'step-review': 'Une tâche du projet « atelier-lumiere » en « À valider », avec sa PR et l’état de la CI.',
+    'step-release': 'La console Release de Rohfa qui publie une version du projet « atelier-lumiere » et passe ses tâches en Terminé.',
+  },
   hero: {
     eyebrow: 'Application Windows gratuite',
     eyebrowOpen: 'Application Windows gratuite et open source',
