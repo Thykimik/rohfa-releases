@@ -40,12 +40,12 @@ export const fr = {
   features: {
     title: 'Ce que fait Rohfa',
     items: [
-      { title: 'Tableau de tâches', text: 'Cinq colonnes (À faire, En cours, À valider, Validée, Terminé), un numéro stable par tâche (#069), un type Conventional Commits, et un lien optionnel vers une epic et une release.' },
-      { title: 'Notes', text: 'Un éditeur riche avec sauvegarde automatique, enregistré en Markdown. Une note peut être convertie en epic découpée en tâches.' },
-      { title: 'Chat avec l’agent IA', text: 'Des conversations avec l’agent dans le dossier du projet : mode, outils, modèle, effort, images collées. Le chat propose une epic, puis la découpe en tâches.' },
-      { title: 'Agents', text: 'Le bouton Run lance un agent qui implémente la tâche et ouvre une PR. La tâche passe en « À valider » dès qu’une PR est détectée. L’agent peut te poser une question dans la console, et une epic peut enchaîner ses tâches une par une.' },
-      { title: 'Releases', text: 'La console Release lance le workflow GitHub Actions, suit ses étapes, publie la release et passe en Terminé les tâches qu’elle contient.' },
-      { title: 'Plusieurs projets, coûts visibles', text: 'Plusieurs projets ouverts en même temps, restaurés au démarrage. La consommation de tokens et le coût s’affichent par tour de chat et par job.' },
+      { title: 'File « À suivre »', text: 'Enchaîne des tâches de ton choix dans la section « À suivre ». Tu la modifies pendant qu’elle tourne, et tu peux la mettre en pause puis la reprendre.' },
+      { title: 'CI visible, « Corriger la CI »', text: 'L’état de la CI s’affiche sur la carte et dans le volet de la tâche, avec la cause d’un échec. « Corriger la CI » reprend la session de l’agent, et un mode automatique par projet le fait à ta place.' },
+      { title: 'Chat, pièces jointes, Claude Code ou Codex', text: 'Discute avec l’agent dans le dossier du projet : mode, outils, modèle, effort. Joins des fichiers avec « + » ou par glisser-déposer (texte et code, images, PDF), et choisis Claude Code ou Codex.' },
+      { title: 'Des notes qui deviennent des epics', text: 'Un éditeur riche avec sauvegarde automatique, stocké en Markdown. Une note peut devenir une epic.' },
+      { title: 'Releases', text: 'La console Release lance le workflow du projet. Sans script de release, la release intégrée propose une version d’après les Conventional Commits, pousse le tag et passe les tâches livrées en Terminé.' },
+      { title: 'Plusieurs projets, coût en tokens visible', text: 'Garde plusieurs projets ouverts en même temps. La consommation de tokens et le coût s’affichent par tour de chat et par job.' },
     ],
   },
   files: {

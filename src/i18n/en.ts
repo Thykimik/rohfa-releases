@@ -31,12 +31,12 @@ export const en: Dict = {
   features: {
     title: 'What Rohfa does',
     items: [
-      { title: 'Task board', text: 'Five columns (To do, In progress, To validate, Validated, Done), a stable number per task (#069), a Conventional Commits type, and an optional link to an epic and a release.' },
-      { title: 'Notes', text: 'A rich editor with autosave, stored as Markdown. A note can be converted into an epic split into tasks.' },
-      { title: 'Chat with the AI agent', text: 'Conversations with the agent inside the project folder: mode, tools, model, effort, pasted images. The chat proposes an epic, then splits it into tasks.' },
-      { title: 'Agents', text: 'The Run button starts an agent that implements the task and opens a PR. The task moves to “To validate” as soon as a PR is detected. The agent can ask you a question in the console, and an epic can chain its tasks one after another.' },
-      { title: 'Releases', text: 'The Release console triggers the GitHub Actions workflow, follows its steps, publishes the release and moves the tasks it contains to Done.' },
-      { title: 'Many projects, visible costs', text: 'Several projects open at once, restored on startup. Token usage and cost are shown per chat turn and per job.' },
+      { title: '“Up next” queue', text: 'Chain tasks of your choice in the “Up next” section. Edit it while it runs, and pause and resume it whenever you want.' },
+      { title: 'Visible CI, “Fix CI”', text: 'CI status shows on the card and in the task panel, with the cause of a failure. “Fix CI” resumes the agent’s session, and a per-project automatic mode does it for you.' },
+      { title: 'Chat, attachments, Claude Code or Codex', text: 'Talk to the agent inside the project folder: mode, tools, model, effort. Attach files with “+” or by drag and drop (text and code, images, PDF), and pick Claude Code or Codex.' },
+      { title: 'Notes that become epics', text: 'A rich editor with autosave, stored as Markdown. A note can become an epic.' },
+      { title: 'Releases', text: 'The Release console runs the project’s workflow. Without a release script, the built-in release suggests a version from Conventional Commits, pushes the tag and moves the delivered tasks to Done.' },
+      { title: 'Many projects, visible token cost', text: 'Keep several projects open at once. Token usage and cost show per chat turn and per job.' },
     ],
   },
   files: {
