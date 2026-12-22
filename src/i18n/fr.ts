@@ -59,14 +59,13 @@ export const fr = {
     running: 'Agent en cours',
   },
   steps: {
-    title: 'Le parcours d’une tâche',
-    lead: 'Cinq colonnes, du premier message de chat à la version publiée.',
+    title: 'Comment ça marche',
+    lead: 'Du premier message de chat à la version publiée : chaque tâche devient une PR que tu relis avant tout merge.',
     items: [
-      ['À faire', 'Tu décris ce que tu veux dans le chat. L’agent propose une epic et la découpe en tâches.'],
-      ['En cours', 'Run démarre un agent par tâche. Il implémente et ouvre une PR.'],
-      ['À valider', 'Une PR est détectée : la tâche attend ta relecture.'],
-      ['Validée', 'Tu as relu la PR et validé la tâche.'],
-      ['Terminé', 'La console Release publie la version et clôt les tâches qu’elle contient.'],
+      { status: 'À faire', title: 'Le chat découpe ton idée en tâches', text: 'Tu décris ce que tu veux dans le chat. L’agent propose une epic et la découpe en tâches.' },
+      { status: 'En cours', title: 'Run lance un agent par tâche', text: 'Chaque Run démarre un agent dans un worktree et une branche dédiés à la tâche. Tu peux en lancer plusieurs en parallèle.' },
+      { status: 'À valider', title: 'Tu relis la PR et tu valides', text: 'La PR arrive en « À valider », avec l’état de la CI. Tu relis, puis tu valides : les agents ne mergent jamais.' },
+      { status: 'Terminé', title: 'La release publie la version', text: 'La release intégrée propose une version, pousse le tag et passe les tâches livrées en Terminé.' },
     ],
   },
   requirements: {
