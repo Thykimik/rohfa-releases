@@ -100,6 +100,7 @@ async function load(): Promise<Release[]> {
     })
 }
 
+/** Page size sent to the GitHub API (its maximum is 100); a page with fewer items than this is the last one. */
 const PER_PAGE = 100
 /** Safety bound on the loop: 50 pages is 5000 releases. */
 const MAX_PAGES = 50
