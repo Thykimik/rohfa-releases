@@ -2,7 +2,7 @@
 /**
  * Home page (FR and EN): hero (tagline, title, download button, link to the steps, trust line drawn from the
  * release data) with the large screenshot on a dark band, the strip of four trust claims, the four illustrated steps (screenshot and status marker each), the bento grid of feature cards (each with a decorative mini-visual), the files
- * (with the board illustration and a link to the data format in the docs), the "why trust it" section (local data, network, safeguards, unsigned installer with the SmartScreen steps, the author's word; the links to the app repository only render when APP_REPO_PUBLIC is true), the requirements and the closing call to action. The trust line is hidden without release data.
+ * (with the board illustration and a link to the data format in the docs), the "why trust it" section (local data, network, safeguards, unsigned installer with the SmartScreen steps, the author's word; the links to the app repository only render when APP_REPO_PUBLIC is true), the requirements (Windows, a coding agent, git and gh) as brand-accented cards, and the closing call to action on a midnight band with the same download link as the hero. The trust line is hidden without release data.
  */
 import Base from '../layouts/Base.astro'
 import Board from './Board.astro'
@@ -46,6 +46,8 @@ const iconColors = ['text-indigo', 'text-turquoise', 'text-coral', 'text-indigo'
 const featureSpans = ['md:col-span-2 lg:col-span-4', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'md:col-span-2 lg:col-span-4']
 const featureKinds = ['queue', 'ci', 'chat', 'notes', 'release', 'projects'] as const
 const featureAccents = ['bg-indigo', 'bg-coral', 'bg-turquoise', 'bg-indigo', 'bg-coral', 'bg-turquoise']
+
+const requirementAccents = ['bg-indigo', 'bg-turquoise', 'bg-coral']
 
 const code = '[&_code]:rounded [&_code]:bg-wash [&_code]:px-1.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-ink'
 const link = 'font-semibold text-indigo underline underline-offset-4 hover:text-night'
@@ -177,10 +179,11 @@ const btn ='inline-flex items-center rounded-button bg-indigo px-5 py-3 font-sem
     <section class="pt-24">
       <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">{d.requirements.title}</h2>
       <dl class="mt-8 grid gap-x-10 gap-y-6 md:grid-cols-3">
-        {d.requirements.items.map(([name, text]) => (
-          <div class="border-t border-line pt-4">
-            <dt class="font-display text-xl font-bold">{name}</dt>
-            <dd class="mt-1 text-ink-soft [&_code]:rounded [&_code]:bg-wash [&_code]:px-1.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-ink" set:html={inlineCode(text)} />
+        {d.requirements.items.map(([name, text], i) => (
+          <div class="relative overflow-hidden rounded-card border border-line bg-white p-6 shadow-card">
+            <span class={`absolute inset-x-0 top-0 h-1 ${requirementAccents[i]}`} aria-hidden="true"></span>
+            <dt class="font-display text-xl font-bold tracking-tight">{name}</dt>
+            <dd class="mt-2 text-ink-soft [&_code]:rounded [&_code]:bg-wash [&_code]:px-1.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-ink" set:html={inlineCode(text)} />
           </div>
         ))}
       </dl>
