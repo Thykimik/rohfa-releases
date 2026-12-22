@@ -1,0 +1,41 @@
+---
+/**
+ * Rohfa logo: the monogram alone or followed by the word "rohfa".
+ * The monogram is redrawn as SVG from src/assets/brand/rohfa-icon.png (the viewBox is in pixels of that
+ * 1024 px image, cropped around the drawing). The word is set in text, in currentColor, so it works on
+ * light and dark backgrounds; it is not the official lettering.
+ * public/favicon.svg is the same drawing with hexadecimal colors.
+ */
+interface Props {
+  wordmark?: boolean
+  class?: string
+}
+
+const { wordmark = false, class: className } = Astro.props
+---
+
+<span class:list={['inline-flex items-center gap-[0.22em]', className]}>
+  <svg
+    viewBox="256 256 512 512"
+    class="h-[1.2em] w-[1.2em] shrink-0"
+    role={wordmark ? undefined : 'img'}
+    aria-label={wordmark ? undefined : 'Rohfa'}
+    aria-hidden={wordmark ? 'true' : undefined}
+    focusable="false"
+  >
+    <path
+      fill="var(--color-night)"
+      d="M256 768V493H360V371H448V256H675L768 349V494L684 560L768 768Z"
+    ></path>
+    <path fill="var(--color-indigo)" d="M294 530H453L294 730Z"></path>
+    <path fill="color-mix(in oklab, var(--color-indigo) 80%, black)" d="M453 530V730H294Z"></path>
+    <path fill="var(--color-turquoise)" d="M398 409H573L491 492H398Z"></path>
+    <path fill="color-mix(in oklab, var(--color-turquoise) 85%, black)" d="M573 409V730H491V492Z"></path>
+    <path fill="var(--color-indigo)" d="M486 294H658L611 370H486Z"></path>
+    <path fill="color-mix(in oklab, var(--color-indigo) 80%, black)" d="M486 294L611 370H486Z"></path>
+    <path fill="var(--color-turquoise)" d="M658 294L729 365V476L611 415V370Z"></path>
+    <path fill="var(--color-coral)" d="M611 415L729 476L611 566Z"></path>
+    <path fill="var(--color-coral)" d="M652 584L711 730H611V608Z"></path>
+  </svg>
+  {wordmark && <span class="font-display font-semibold tracking-[-0.02em] text-[0.83em]">rohfa</span>}
+</span>
