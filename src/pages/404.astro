@@ -1,0 +1,24 @@
+---
+/**
+ * GitHub Pages serves this page for any missing path of the site, French or English, so it speaks both
+ * languages: French first (the default locale), then English.
+ */
+import Base from '../layouts/Base.astro'
+import { t, href, langs } from '../i18n'
+---
+
+<Base lang="fr" title={t('fr').notFound.title}>
+  <div class="mx-auto max-w-6xl px-5 pt-14 md:pt-20">
+    {langs.map((lang, i) => {
+      const n = t(lang).notFound
+      const Heading = i === 0 ? 'h1' : 'h2'
+      return (
+        <section lang={lang} class:list={[i > 0 && 'mt-12 border-t border-line pt-10']}>
+          <Heading class="font-display text-4xl font-extrabold tracking-tight md:text-6xl">{n.title}</Heading>
+          <p class="mt-4 max-w-xl text-lg text-ink-soft">{n.text}</p>
+          <a class="mt-6 inline-block font-semibold text-indigo underline underline-offset-4 hover:text-night" href={href(lang, 'home')}>{n.home}</a>
+        </section>
+      )
+    })}
+  </div>
+</Base>
