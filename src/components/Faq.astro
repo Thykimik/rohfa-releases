@@ -7,7 +7,7 @@ const { lang } = Astro.props
 const d = t(lang)
 ---
 
-<Base lang={lang} page="faq" title={d.faq.title}>
+<Base lang={lang} page="faq" title={d.faq.title} description={d.faq.description}>
   <div class="mx-auto max-w-6xl px-5"><div class="max-w-3xl">
     <h1 class="pt-14 pb-8 font-display text-4xl font-extrabold tracking-tight md:pt-20 md:text-6xl">{d.faq.title}</h1>
     <div class="border-b border-line">
