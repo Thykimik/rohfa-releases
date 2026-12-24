@@ -7,8 +7,10 @@ export type Dict = typeof fr
 
 const dicts: Record<Lang, Dict> = { fr, en }
 export const t = (lang: Lang): Dict => dicts[lang]
+export const langs = Object.keys(dicts) as Lang[]
 
 const paths: Record<PageKey, string> = { home: '', docs: 'docs/', faq: 'faq/', changelog: 'changelog/', roadmap: 'roadmap/' }
+export const pageKeys = Object.keys(paths) as PageKey[]
 
 /** Absolute site path of a page; French lives at the root, English under /en/. */
 export function href(lang: Lang, page: PageKey): string {

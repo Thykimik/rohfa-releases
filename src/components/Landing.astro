@@ -12,6 +12,7 @@ import { t, href, dateFormat, monthYearFormat, type Lang } from '../i18n'
 import { getReleases, getReleaseStats, downloadUrl } from '../lib/releases'
 import { inlineCode } from '../lib/text'
 import { APP_REPO_PUBLIC, APP_REPO_URL } from '../lib/app'
+import { ogPath } from '../lib/og'
 
 interface Props { lang: Lang }
 const { lang } = Astro.props
@@ -28,6 +29,30 @@ const trustLine = trust && [
 ]
 const downloadHref = downloadUrl(latest)
 const downloadLabel = `${d.nav.download}${latest ? ` ${latest.version}` : ''}`
+
+// Structured data for search engines: the site, and the app itself (free, Windows, latest version and its dates).
+const absolute = (path: string) => new URL(path, Astro.site).href
+const home = absolute(href(lang, 'home'))
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'Rohfa', url: home, inLanguage: lang },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Rohfa',
+      description: d.siteDesc,
+      url: home,
+      image: absolute(ogPath(lang, 'home')),
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Windows',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      downloadUrl: downloadHref,
+      releaseNotes: absolute(href(lang, 'changelog')),
+      author: { '@type': 'Person', name: 'Thykimik', url: 'https://github.com/Thykimik' },
+      ...(stats && { softwareVersion: stats.latest.version, datePublished: stats.firstDate, dateModified: stats.latest.date }),
+    },
+  ],
+}).replace(/</g, '\\u003c')
 
 // Full class strings so Tailwind can see them.
 const markers = ['bg-todo', 'bg-doing', 'bg-review', 'bg-done']
@@ -195,4 +220,5 @@ const btn ='inline-flex items-center rounded-button bg-indigo px-5 py-3 font-sem
       <a class="mt-8 inline-flex items-center rounded-button bg-white px-5 py-3 font-semibold text-night hover:bg-wash" href={downloadHref}>{downloadLabel}</a>
     </section>
   </div>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
 </Base>

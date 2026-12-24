@@ -211,4 +211,5 @@ export const fr = {
       },
     ],
   },
+  notFound: { title: 'Page introuvable', text: 'Cette page n’existe pas, ou elle a changé d’adresse.', home: 'Retour à l’accueil' },
 }
