@@ -2,6 +2,8 @@
 # time, so it also rebuilds whenever a release is published here (rohfa-app's CI publishes to this repo).
 # A release event runs on the tag, which the github-pages environment refuses to deploy, so that run
 # only re-dispatches this workflow on main; the build and deploy always come from main.
+# After each deploy, the indexnow job sends the site's URLs to IndexNow: Bing, and the engines built on
+# its index, crawl new pages and releases without waiting to find them.
 name: Deploy site
 
 on:
@@ -15,6 +17,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+env:
+  # Public by design: the build publishes it as <key>.txt on the site, which proves the site owns it.
+  INDEXNOW_KEY: ab9801a6b946d1fb627e603e44f4bd37
 
 concurrency:
   group: ${{ github.event_name == 'release' && format('redispatch-{0}', github.run_id) || 'pages' }}
@@ -44,6 +50,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: printf '%s' "$INDEXNOW_KEY" > "dist/$INDEXNOW_KEY.txt"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -55,6 +62,41 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Starts from the deployed URL, so it keeps working if the site moves to its own domain. A failure only
+  # leaves a warning: it must not mark the deploy as failed.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        with:
+          script: |
+            const site = process.env.PAGE_URL
+            const key = process.env.INDEXNOW_KEY
+            const locs = async (url) => {
+              const res = await fetch(url)
+              if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
+              return [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+            }
+            try {
+              const sitemaps = await locs(new URL('sitemap-index.xml', site))
+              const urlList = (await Promise.all(sitemaps.map(locs))).flat()
+              const res = await fetch('https://api.indexnow.org/indexnow', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=utf-8' },
+                body: JSON.stringify({ host: new URL(site).host, key, keyLocation: new URL(`${key}.txt`, site).href, urlList }),
+              })
+              // 200: accepted; 202: accepted while IndexNow checks the key file.
+              if (res.ok) core.info(`IndexNow answered ${res.status} for ${urlList.length} URLs`)
+              else core.warning(`IndexNow answered ${res.status}: ${await res.text()}`)
+            } catch (err) {
+              core.warning(`IndexNow was not notified: ${err.message}`)
+            }
