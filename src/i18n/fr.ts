@@ -11,7 +11,8 @@ Read the rohfa folder and try to create a readme accordingly`
 
 export const fr = {
   lang: 'fr',
-  siteDesc: 'Rohfa : un gestionnaire de projet simplifié (kanban) pour Windows, dont les données sont de simples fichiers Markdown et qui s’appuie sur un agent IA.',
+  siteTitle: 'Kanban pour agents de code Claude Code et Codex',
+  siteDesc: 'Kanban gratuit pour Windows qui pilote tes agents Claude Code et Codex : une tâche = une PR que tu valides. Tes données restent en Markdown dans ton dépôt.',
   nav: { label: 'Principal', home: 'Accueil', docs: 'Documentation', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Télécharger', switchTo: 'English', switchLabel: 'Read this page in English' },
   screenshots: {
     'hero-board': 'Le tableau Rohfa du projet « atelier-lumiere » : les tâches réparties en cinq colonnes, de À faire à Terminé.',
@@ -165,6 +166,7 @@ export const fr = {
   },
   faq: {
     title: 'Questions fréquentes',
+    description: 'Les réponses sur Rohfa : l’avertissement SmartScreen, macOS et Linux, l’agent IA nécessaire, l’emplacement de tes données, git et la CLI GitHub.',
     items: [
       { id: 'smartscreen', q: 'Windows affiche « Windows a protégé votre PC ». Que faire ?', a: '<p>L’installeur de Rohfa n’est pas encore signé avec un certificat de code, donc Windows SmartScreen le traite comme un éditeur inconnu. Clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>' },
       { id: 'plateformes', q: 'Rohfa existe-t-il sur macOS et Linux ?', a: '<p>Pas encore. Seul Windows est packagé et publié pour l’instant.</p>' },
