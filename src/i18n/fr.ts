@@ -80,7 +80,7 @@ export const fr = {
     title: 'Pourquoi lui faire confiance',
     lead: 'Tu confies un dépôt et un token GitHub à une application de bureau : voici ce qu’elle fait de tes données, ce qu’elle envoie sur le réseau, et ce qui la garde en laisse.',
     data: { title: 'Des données locales', text: 'Tout reste dans `.rohfa/`, en Markdown et en JSON, dans ton dépôt. Pas de compte, pas de base de données.' },
-    network: { title: 'Pas de télémétrie', text: 'Hors projets collab (encore en développement), Rohfa n’appelle le réseau que pour l’agent IA, pour git et gh, et pour vérifier les mises à jour sur ce dépôt de releases.' },
+    network: { title: 'Pas de télémétrie', text: 'Rohfa n’appelle le réseau que pour l’agent IA, pour git et gh, et pour vérifier les mises à jour sur ce dépôt de releases.' },
     guards: {
       title: 'Des garde-fous',
       items: [
@@ -109,8 +109,8 @@ export const fr = {
     title: 'Prérequis',
     items: [
       ['Windows', 'Seul Windows est packagé pour l’instant.'],
-      ['Un agent de code', 'Un agent de code en ligne de commande, Claude Code ou Codex, disponible dans le PATH, pour le chat et les agents.'],
-      ['git et gh', 'Git et la CLI GitHub servent à détecter les PR, valider les tâches et publier les releases. Rohfa te propose de les installer au premier lancement.'],
+      ['Un agent de code', 'Un agent de code en ligne de commande, Claude Code ou Codex, pour le chat et les agents. Rohfa te propose de l’installer au premier lancement.'],
+      ['git et gh', 'Git et la CLI GitHub servent à détecter les PR, valider les tâches et publier les releases. L’installeur de Rohfa les installe s’ils manquent.'],
     ],
   },
   cta: { title: 'Essaie Rohfa', text: 'Installe-le, ouvre un dossier de projet, et crée ta première tâche.' },
@@ -123,7 +123,7 @@ export const fr = {
       {
         id: 'installation',
         title: 'Installation',
-        html: `<p>Télécharge l’installeur <code>rohfa-x.y.z-setup.exe</code> depuis la <a href="{HOME}">page d’accueil</a>, puis lance-le. L’installation se fait pour l’utilisateur courant et tu peux choisir le dossier.</p>
+        html: `<p>Télécharge l’installeur <code>Rohfa-Setup.exe</code> depuis la <a href="{HOME}">page d’accueil</a>, puis lance-le. L’installation se fait pour l’utilisateur courant et tu peux choisir le dossier.</p>
 <p>Avant le premier lancement, vérifie que <code>claude</code>, <code>git</code> et <code>gh</code> sont disponibles dans un terminal, et que <code>gh auth status</code> indique que tu es connecté.</p>
 <p>Windows peut afficher un avertissement au premier lancement : voir la <a href="{FAQ}#smartscreen">FAQ</a>.</p>`,
       },
@@ -166,9 +166,9 @@ export const fr = {
   faq: {
     title: 'Questions fréquentes',
     items: [
-      { id: 'smartscreen', q: 'Windows affiche « Windows a protégé votre PC ». Que faire ?', a: '<p>L’installeur de Rohfa n’est pas encore signé avec un certificat de code, donc Windows SmartScreen le traite comme un éditeur inconnu. Clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>' },
+      { id: 'smartscreen', q: 'Windows affiche « Windows a protégé votre PC ». Que faire ?', a: '<p>L’installeur de Rohfa n’est pas encore signé avec un certificat de code, donc Windows SmartScreen le traite comme un éditeur inconnu. Clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p><p>Si Windows bloque Rohfa sans proposer « Exécuter quand même », c’est probablement <strong>Smart App Control</strong> : il bloque toute application non signée dont il ne connaît pas la réputation, et Microsoft indique qu’il n’existe aucun moyen de l’ignorer pour une seule application. Ton choix : désactiver Smart App Control (Sécurité Windows, Contrôle des applications et du navigateur, Paramètres de Smart App Control), ou attendre que Rohfa soit signé. Microsoft précise que les mises à jour récentes de Windows permettent de le réactiver sans réinstaller Windows ; sur une version plus ancienne, la désactivation peut être définitive. À toi de juger si tu veux baisser cette protection : Rohfa ne te le demande pas.</p>' },
       { id: 'plateformes', q: 'Rohfa existe-t-il sur macOS et Linux ?', a: '<p>Pas encore. Seul Windows est packagé et publié pour l’instant.</p>' },
-      { id: 'agent-ia', q: 'Ai-je besoin d’un agent IA ?', a: '<p>Oui pour le chat et les agents : il faut un agent de code en ligne de commande. Rohfa fonctionne aujourd’hui avec Claude Code (la commande <code>claude</code> dans le PATH). Le tableau, les notes et les releases fonctionnent sans. Les appels passent par ton installation et ton compte ; Rohfa affiche les tokens et le coût de chaque tour et de chaque job.</p>' },
+      { id: 'agent-ia', q: 'Ai-je besoin d’un agent IA ?', a: '<p>Oui pour le chat et les agents : il faut un agent de code en ligne de commande. Rohfa fonctionne avec Claude Code (la commande <code>claude</code>) ou Codex (la commande <code>codex</code>), dans le PATH ; il peut les installer pour toi au premier lancement. Le tableau, les notes et les releases fonctionnent sans. Les appels passent par ton installation et ton compte ; Rohfa affiche les tokens et le coût de chaque tour et de chaque job.</p>' },
       { id: 'donnees', q: 'Où sont stockées mes données ?', a: '<p>Dans le dossier de ton projet, sous <code>.rohfa/</code>, en fichiers Markdown et JSON. Rohfa n’a pas de base de données ni de compte en ligne. Tu peux commiter ce dossier avec ton code, ou l’ajouter à ton <code>.gitignore</code>.</p>' },
       { id: 'edition', q: 'Puis-je modifier les tâches sans passer par Rohfa ?', a: '<p>Oui, c’est voulu. Un éditeur, un script ou un agent IA peuvent lire et écrire les fichiers. Rohfa relit les dossiers à chaque chargement.</p>' },
       { id: 'git', q: 'Pourquoi git et la CLI GitHub ?', a: '<p>Pour détecter les PR ouvertes par les agents, valider les tâches et lancer les releases. Le workflow d’une tâche repose sur un worktree et une PR par tâche.</p>' },
@@ -204,9 +204,9 @@ export const fr = {
         text: 'Des pistes sans engagement : elles dépendront de la place qu’elles prennent dans l’usage réel.',
         tone: 'todo',
         items: [
-          { title: 'D’autres agents IA', text: 'Rohfa s’appuie aujourd’hui sur Claude Code. L’appel à l’agent est déjà isolé derrière une interface (réglage agentProvider). Cela ouvre la porte à d’autres outils de code en ligne de commande.' },
+          { title: 'D’autres agents IA', text: 'Rohfa fonctionne aujourd’hui avec Claude Code et Codex. L’appel à l’agent est isolé derrière une interface (réglage agentProvider), ce qui ouvre la porte à d’autres outils de code en ligne de commande.' },
           { title: 'macOS et Linux', text: 'Seul Windows est publié aujourd’hui. Les autres plateformes demandent une chaîne de build dédiée, par exemple un Mac pour l’installeur macOS.' },
-          { title: 'Installeur signé', text: 'Signer l’installeur Windows avec un certificat de code supprimerait l’avertissement SmartScreen au premier lancement.' },
+          { title: 'Installeur signé', text: 'Signer l’installeur Windows avec un certificat de code afficherait le nom de l’éditeur et laisserait la réputation s’accumuler d’une version à l’autre. Cela ne retire pas l’avertissement SmartScreen tout de suite : il disparaît quand la réputation est établie.' },
         ],
       },
     ],

@@ -71,7 +71,7 @@ export const en: Dict = {
     title: 'Why trust it',
     lead: 'You are handing a repository and a GitHub token to a desktop app: here is what it does with your data, what it sends over the network, and what keeps it on a leash.',
     data: { title: 'Local data', text: 'Everything stays in `.rohfa/`, as Markdown and JSON, in your repository. No account, no database.' },
-    network: { title: 'No telemetry', text: 'Outside collab projects (still in development), Rohfa only calls the network for the AI agent, for git and gh, and to check for updates on this releases repository.' },
+    network: { title: 'No telemetry', text: 'Rohfa only calls the network for the AI agent, for git and gh, and to check for updates on this releases repository.' },
     guards: {
       title: 'Safeguards',
       items: [
@@ -100,8 +100,8 @@ export const en: Dict = {
     title: 'Requirements',
     items: [
       ['Windows', 'Only Windows is packaged for now.'],
-      ['A coding agent', 'A command-line coding agent, Claude Code or Codex, available on your PATH, for chat and agents.'],
-      ['git and gh', 'Git and the GitHub CLI are used to detect PRs, validate tasks and publish releases. Rohfa offers to install them on first launch.'],
+      ['A coding agent', 'A command-line coding agent, Claude Code or Codex, for chat and agents. Rohfa offers to install it on first launch.'],
+      ['git and gh', 'Git and the GitHub CLI are used to detect PRs, validate tasks and publish releases. The Rohfa installer installs them if they are missing.'],
     ],
   },
   cta: { title: 'Try Rohfa', text: 'Install it, open a project folder, and create your first task.' },
@@ -114,7 +114,7 @@ export const en: Dict = {
       {
         id: 'installation',
         title: 'Installation',
-        html: `<p>Download the <code>rohfa-x.y.z-setup.exe</code> installer from the <a href="{HOME}">home page</a>, then run it. It installs for the current user and you can pick the folder.</p>
+        html: `<p>Download the <code>Rohfa-Setup.exe</code> installer from the <a href="{HOME}">home page</a>, then run it. It installs for the current user and you can pick the folder.</p>
 <p>Before the first launch, check that <code>claude</code>, <code>git</code> and <code>gh</code> are available in a terminal, and that <code>gh auth status</code> shows you are logged in.</p>
 <p>Windows may show a warning on first launch: see the <a href="{FAQ}#smartscreen">FAQ</a>.</p>`,
       },
@@ -157,9 +157,9 @@ export const en: Dict = {
   faq: {
     title: 'Frequently asked questions',
     items: [
-      { id: 'smartscreen', q: 'Windows says “Windows protected your PC”. What do I do?', a: '<p>The Rohfa installer is not signed with a code-signing certificate yet, so Windows SmartScreen treats it as coming from an unknown publisher. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>' },
+      { id: 'smartscreen', q: 'Windows says “Windows protected your PC”. What do I do?', a: '<p>The Rohfa installer is not signed with a code-signing certificate yet, so Windows SmartScreen treats it as coming from an unknown publisher. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p><p>If Windows blocks Rohfa without offering “Run anyway”, it is most likely <strong>Smart App Control</strong>: it blocks unsigned apps whose reputation it does not know, and Microsoft states there is no way to bypass it for a single app. Your choices: turn Smart App Control off (Windows Security, App &amp; browser control, Smart App Control settings), or wait until Rohfa is signed. Microsoft says recent Windows updates let you turn it back on without reinstalling Windows; on an older build, turning it off may be permanent. Whether to lower that protection is your call: Rohfa does not ask you to.</p>' },
       { id: 'plateformes', q: 'Is Rohfa available on macOS and Linux?', a: '<p>Not yet. Only Windows is packaged and published for now.</p>' },
-      { id: 'agent-ia', q: 'Do I need an AI agent?', a: '<p>Yes for chat and agents: you need a command-line coding agent. Rohfa works with Claude Code today (the <code>claude</code> command on your PATH). The board, notes and releases work without it. Calls go through your own installation and account; Rohfa shows the tokens and cost of every turn and job.</p>' },
+      { id: 'agent-ia', q: 'Do I need an AI agent?', a: '<p>Yes for chat and agents: you need a command-line coding agent. Rohfa works with Claude Code (the <code>claude</code> command) or Codex (the <code>codex</code> command), on your PATH; it can install them for you on first launch. The board, notes and releases work without it. Calls go through your own installation and account; Rohfa shows the tokens and cost of every turn and job.</p>' },
       { id: 'donnees', q: 'Where is my data stored?', a: '<p>In your project folder, under <code>.rohfa/</code>, as Markdown and JSON files. Rohfa has no database and no online account. You can commit that folder with your code, or add it to your <code>.gitignore</code>.</p>' },
       { id: 'edition', q: 'Can I edit tasks without going through Rohfa?', a: '<p>Yes, by design. An editor, a script or an AI agent can read and write the files. Rohfa rereads the folders on every load.</p>' },
       { id: 'git', q: 'Why git and the GitHub CLI?', a: '<p>To detect the PRs opened by agents, validate tasks and run releases. A task’s workflow relies on one worktree and one PR per task.</p>' },
@@ -195,9 +195,9 @@ export const en: Dict = {
         text: 'Ideas with no commitment: they depend on how much they matter in real use.',
         tone: 'todo',
         items: [
-          { title: 'Other AI agents', text: 'Rohfa relies on Claude Code today. The call to the agent is already isolated behind an interface (the agentProvider setting). That opens the door to other command-line coding tools.' },
+          { title: 'Other AI agents', text: 'Rohfa works with Claude Code and Codex today. The call to the agent is isolated behind an interface (the agentProvider setting), which opens the door to other command-line coding tools.' },
           { title: 'macOS and Linux', text: 'Only Windows is published today. Other platforms need a dedicated build setup, for example a Mac for the macOS installer.' },
-          { title: 'Signed installer', text: 'Signing the Windows installer with a code-signing certificate would remove the SmartScreen warning on first launch.' },
+          { title: 'Signed installer', text: 'Signing the Windows installer with a code-signing certificate would show the publisher’s name and let reputation build up from one version to the next. It would not remove the SmartScreen warning right away: that goes away once reputation is established.' },
         ],
       },
     ],

@@ -6,10 +6,9 @@ It exists as a separate public repo so the installed app can check for updates w
 
 ## Prerequisites
 
-Rohfa drives AI coding agents through your tools, so it needs these on your machine before you download it:
+Rohfa drives AI coding agents through your tools:
 
-- [git](https://git-scm.com/download/win)
-- [GitHub CLI (`gh`)](https://cli.github.com), signed in to a GitHub account (`gh auth login`)
-- at least one agent: [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli)
+- [git](https://git-scm.com/download/win) and the [GitHub CLI (`gh`)](https://cli.github.com): the Windows installer installs them if they are missing.
+- an agent, [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli): the installer does not install it. Rohfa installs it from its own first-launch steps.
 
-The Windows installer detects these tools and can install the ones that are missing. It does not sign in to gh or to the agent, and it does not set up your git identity: do that afterwards, Rohfa guides you through it on first launch.
+Signing in is not done by the installer: sign in to GitHub (`gh auth login`) and to your agent, and set up your git identity. Rohfa guides you through it on first launch.
