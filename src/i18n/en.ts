@@ -2,7 +2,8 @@ import type { Dict } from './index'
 
 export const en: Dict = {
   lang: 'en',
-  siteDesc: 'Rohfa: a simplified kanban project manager for Windows whose data is plain Markdown files, and which relies on an AI agent.',
+  siteTitle: 'Kanban for Claude Code and Codex coding agents',
+  siteDesc: 'Free Windows kanban that runs your Claude Code and Codex agents: one task = one PR you review. Your data stays as Markdown files in your repo.',
   nav: { label: 'Main', home: 'Home', docs: 'Docs', faq: 'FAQ', roadmap: 'Roadmap', changelog: 'Changelog', download: 'Download', switchTo: 'Français', switchLabel: 'Lire cette page en français' },
   screenshots: {
     'hero-board': 'The Rohfa board of the “atelier-lumiere” project: tasks spread over five columns, from To do to Done.',
@@ -156,6 +157,7 @@ export const en: Dict = {
   },
   faq: {
     title: 'Frequently asked questions',
+    description: 'Answers about Rohfa: the SmartScreen warning, macOS and Linux, the AI agent you need, where your data lives, git and the GitHub CLI.',
     items: [
       { id: 'smartscreen', q: 'Windows says “Windows protected your PC”. What do I do?', a: '<p>The Rohfa installer is not signed with a code-signing certificate yet, so Windows SmartScreen treats it as coming from an unknown publisher. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p><p>If Windows blocks Rohfa without offering “Run anyway”, it is most likely <strong>Smart App Control</strong>: it blocks unsigned apps whose reputation it does not know, and Microsoft states there is no way to bypass it for a single app. Your choices: turn Smart App Control off (Windows Security, App &amp; browser control, Smart App Control settings), or wait until Rohfa is signed. Microsoft says recent Windows updates let you turn it back on without reinstalling Windows; on an older build, turning it off may be permanent. Whether to lower that protection is your call: Rohfa does not ask you to.</p>' },
       { id: 'plateformes', q: 'Is Rohfa available on macOS and Linux?', a: '<p>Not yet. Only Windows is packaged and published for now.</p>' },
@@ -168,7 +170,7 @@ export const en: Dict = {
   },
   changelog: {
     title: 'Changelog',
-    lead: 'The version history of Rohfa, generated from the application’s commits. Release notes are written in French and translated here.',
+    lead: 'The version history of Rohfa, generated from the application’s commits.',
     empty: 'The version list could not be loaded while building the site.',
     download: 'Download',
     pagesLabel: 'Changelog pages',
