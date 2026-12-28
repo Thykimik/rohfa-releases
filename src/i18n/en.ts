@@ -202,4 +202,5 @@ export const en: Dict = {
       },
     ],
   },
+  notFound: { title: 'Page not found', text: 'This page does not exist, or its address has changed.', home: 'Back to the home page' },
 }
