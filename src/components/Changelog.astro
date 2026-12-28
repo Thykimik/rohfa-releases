@@ -12,12 +12,16 @@ const changelog = href(lang, 'changelog')
 // Page 1 lives at the changelog root, the others under <root>/<n>/.
 const pageUrl = (n: number) => (n === 1 ? changelog : `${changelog}${n}/`)
 const suffix = page.currentPage === 1 ? '' : `${page.currentPage}/`
+// Pages 2 and up get their own title and description; otherwise search engines see the same ones on every page.
+const position = page.currentPage === 1 ? null : d.changelog.pageOf(page.currentPage, page.lastPage)
+const title = position ? `${d.changelog.title} · ${position}` : d.changelog.title
+const description = position ? `${d.changelog.lead} ${position}.` : d.changelog.lead
 // Conventional Commits section titles come from the changelog generator in English.
 const headings: Record<string, string> = { Features: 'Nouveautés', 'Bug Fixes': 'Corrections', 'Performance Improvements': 'Performances' }
 const localize = (html: string) => lang === 'fr' ? html.replace(/<h3>([^<]+)<\/h3>/g, (m, h) => `<h3>${headings[h] ?? h}</h3>`) : html
 ---
 
-<Base lang={lang} page="changelog" suffix={suffix} title={d.changelog.title} description={d.changelog.lead}>
+<Base lang={lang} page="changelog" suffix={suffix} title={title} description={description}>
   <div class="mx-auto max-w-6xl px-5"><div class="max-w-4xl">
     <div class="pt-14 pb-10 md:pt-20">
       <h1 class="font-display text-4xl font-extrabold tracking-tight md:text-6xl">{d.changelog.title}</h1>

@@ -1,8 +1,9 @@
 ---
 /**
- * Page shell shared by every page: head, header (nav, language switch, download button) and footer
- * (logo, site and releases links, current version, language switch, credit). The link to the app
- * repository only renders when APP_REPO_PUBLIC is true.
+ * Page shell shared by every page: head (search and share tags; a page adds its own through the `head`
+ * slot), header (nav, language switch, download button) and footer (logo, site and releases links,
+ * current version, language switch, credit). The link to the app repository only renders when
+ * APP_REPO_PUBLIC is true.
  */
 import '../styles/global.css'
 import '@fontsource/geist/400.css'
@@ -16,14 +17,16 @@ import Logo from '../components/Logo.astro'
 import LangSwitch from '../components/LangSwitch.astro'
 import { getReleases, downloadUrl, RELEASES_URL } from '../lib/releases'
 import { APP_REPO_URL, APP_REPO_PUBLIC } from '../lib/app'
+import { OG_HEIGHT, OG_WIDTH, ogPath, ogTitle } from '../lib/og'
 import { t, href, type Lang, type PageKey } from '../i18n'
 
 interface Props {
   lang: Lang
-  page: PageKey
+  /** Omitted on the 404 page, which gets noindex instead of a canonical URL and language alternates. */
+  page?: PageKey
   title: string
   description?: string
-  /** Appended to the page path of the language alternates, e.g. "2/" for page 2 of the changelog. */
+  /** Appended to the page path of the canonical URL and the language alternates, e.g. "2/" for page 2 of the changelog. */
   suffix?: string
 }
 
@@ -32,8 +35,16 @@ const d = t(lang)
 const other: Lang = lang === 'fr' ? 'en' : 'fr'
 const latest = (await getReleases())[0]
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
-const fullTitle = page === 'home' ? `Rohfa — ${title}` : `${title} · Rohfa`
+const withBrand = (p: PageKey | undefined, text: string) => (p === 'home' ? `Rohfa — ${text}` : `${text} · Rohfa`)
+const fullTitle = withBrand(page, title)
+// The 404 page stands in for the home page in the share card and the language switch.
+const card = page ?? 'home'
 const desc = description ?? d.siteDesc
+const absolute = (path: string) => new URL(path, Astro.site).href
+const canonical = page && absolute(href(lang, page) + suffix)
+// x-default is English: a visitor who reads neither language is more likely to read English than French.
+const alternates = page ? { fr: href('fr', page), en: href('en', page), 'x-default': href('en', page) } : {}
+const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_GB' }
 
 const nav: { key: PageKey; label: string; url: string }[] = [
   { key: 'docs', label: d.nav.docs, url: href(lang, 'docs') },
@@ -51,19 +62,31 @@ const footerNav = [{ label: d.nav.home, url: href(lang, 'home') }, ...nav]
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rohfa" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={absolute(ogPath(lang, card))} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={withBrand(card, ogTitle(lang, card))} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="alternate" hreflang="fr" href={new URL(href('fr', page) + suffix, Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(href('en', page) + suffix, Astro.site)} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    {Object.entries(alternates).map(([hreflang, path]) => <link rel="alternate" hreflang={hreflang} href={absolute(path + suffix)} />)}
+    <slot name="head" />
   </head>
   <body>
     <header class="sticky top-0 z-10 border-b border-line bg-paper/85 backdrop-blur">
       <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-1 px-5 py-2 md:py-3">
         <a href={href(lang, 'home')} aria-label="Rohfa" class="text-2xl"><Logo wordmark /></a>
         <div class="ml-auto flex items-center gap-2 md:order-3">
-          <LangSwitch lang={lang} page={page} suffix={suffix} />
+          <LangSwitch lang={lang} page={card} suffix={suffix} />
           <a
             href={downloadUrl(latest)}
             class="inline-flex items-center rounded-button bg-indigo px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-night"
@@ -91,7 +114,7 @@ const footerNav = [{ label: d.nav.home, url: href(lang, 'home') }, ...nav]
               <a href={`${href(lang, 'changelog')}#v${latest.version}`} class="font-mono text-ink hover:text-indigo">v{latest.version}</a>
             </p>
           )}
-          <LangSwitch lang={lang} page={page} suffix={suffix} />
+          <LangSwitch lang={lang} page={card} suffix={suffix} />
         </div>
         <nav aria-label={d.footer.label} class="flex flex-wrap gap-x-6 gap-y-2 md:max-w-md md:justify-end">
           {footerNav.map((n) => (

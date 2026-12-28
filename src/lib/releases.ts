@@ -90,7 +90,9 @@ async function load(): Promise<Release[]> {
     .map((r) => {
       const notes = cleanNotes(r.body ?? '')
       const version = r.tag_name.replace(/^v/, '')
-      const installer = r.assets.find((a) => a.name.endsWith('-setup.exe'))
+      // The fixed-name installer first (a stable link per release), then the versioned one of older releases.
+      const installer =
+        r.assets.find((a) => a.name === 'Rohfa-Setup.exe') ?? r.assets.find((a) => a.name.endsWith('-setup.exe'))
       return {
         version,
         date: r.published_at,
